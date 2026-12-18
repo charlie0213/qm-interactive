@@ -1,0 +1,3002 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="以繁體中文深入淺出講解量子力學全部 21 個核心單元，結合白話比喻、公式拆解、互動視覺模擬器與隨堂練習。">
+<title>輕鬆搞懂量子力學 — 繁體中文互動課堂</title>
+<style>
+:root{
+  color-scheme:light;
+  --navy:#102d3b;
+  --navy-2:#122e41;
+  --ink:#1b3644;
+  --muted:#526a76;
+  --teal:#087a74;
+  --teal-soft:#e8f4f0;
+  --mint:#a9ead4;
+  --line:#dbe7e7;
+  --paper:#f5f8f8;
+  --card:#ffffff;
+  --purple:#5f62a0;
+  --purple-bg:#eceafa;
+  --amber:#aa652b;
+  --amber-bg:#fff0d8;
+  --blue:#3a6b9d;
+  --blue-bg:#e8f0fa;
+  --danger:#b83b3b;
+  --ok:#147a52;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+}
+button,input,select{font:inherit}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid #ffcf81;
+  outline-offset:4px;
+}
+.wrap{width:min(1160px,calc(100% - 44px));margin-inline:auto}
+
+/* Header */
+.site-header{
+  background:#0d2331;
+  color:#f4ffff;
+  border-bottom:1px solid #ffffff24;
+}
+.site-header .wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;min-height:72px;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:12px;
+  font-weight:750;text-decoration:none;letter-spacing:-.025em;
+  background:none;border:none;color:inherit;cursor:pointer;padding:0;
+}
+.brand-mark{
+  display:grid;place-items:center;width:35px;height:35px;
+  border:1px solid #8de0cc88;border-radius:10px;
+  background:#7fdbc017;color:#aaf2da;
+  font:italic 1.3rem Georgia,serif;
+}
+.site-nav{display:flex;align-items:center;gap:24px;color:#c7d9dd;font-size:.92rem}
+.site-nav a,.site-nav button.nav-btn{
+  text-decoration:none;background:none;border:none;color:inherit;cursor:pointer;padding:0;
+}
+.site-nav a:hover,.site-nav button.nav-btn:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.progress-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 11px;border-radius:999px;
+  background:#7fdbc017;border:1px solid #8de0cc44;
+  color:#a9ead4;font-size:.78rem;font-weight:600;white-space:nowrap;
+}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(circle at 76% 26%,#276b73aa,transparent 34%),linear-gradient(125deg,#122e41 10%,#102937 64%,#173d48);
+  color:#f6fbf9;
+}
+.hero:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;
+  background-image:linear-gradient(#c6fff1 1px,transparent 1px),linear-gradient(90deg,#c6fff1 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:linear-gradient(90deg,transparent 26%,black 100%);
+}
+.hero .wrap{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:minmax(0,1.04fr) minmax(360px,.96fr);
+  align-items:center;gap:50px;
+  padding-top:clamp(65px,8vw,112px);
+  padding-bottom:clamp(70px,8vw,110px);
+}
+.eyebrow{
+  margin:0 0 18px;color:#9ce6d4;letter-spacing:.16em;
+  text-transform:uppercase;font-size:.8rem;font-weight:800;
+}
+h1,h2,h3,p{margin-top:0}
+h1,h2{
+  font-family:Georgia,"Times New Roman","Noto Serif TC","Songti TC","PMingLiU",serif;
+  font-weight:500;letter-spacing:-.045em;
+}
+h1{max-width:650px;margin-bottom:24px;font-size:clamp(3rem,5.4vw,4.9rem);line-height:1.1}
+h1 em{color:#a5e8d7;font-weight:400;font-style:italic}
+.hero-copy>p:not(.eyebrow){max-width:51ch;color:#d0e1e4;font-size:clamp(1.05rem,1.8vw,1.18rem);line-height:1.7}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
+.primary,.secondary{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:11px 19px;border-radius:9px;
+  font-weight:700;font-size:.94rem;text-decoration:none;cursor:pointer;
+  transition:transform .2s,background .2s;border:none;
+}
+.primary{background:#a9ead4;color:#133b3b}
+.primary:hover{background:#d4fbe9;transform:translateY(-2px)}
+.secondary{background:transparent;border:1px solid #c6ebde66;color:#f1faf7}
+.secondary:hover{background:#ffffff1c;transform:translateY(-2px)}
+
+/* Hero Visual */
+.visual{
+  position:relative;padding:20px;
+  border:1px solid #b6ece148;border-radius:22px;
+  background:linear-gradient(145deg,#faffff15,#0d273a99);
+  box-shadow:0 28px 70px #07172166;
+  backdrop-filter:blur(4px);
+}
+.visual-top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#d4eeeb;font-size:.84rem;font-weight:650}
+.visual-top span:last-child{color:#a9ead4;font-family:Georgia,serif;font-style:italic;font-size:1.04rem}
+.visual svg{display:block;width:100%;height:auto;margin:8px auto}
+.visual .axis{stroke:#d2efea88;stroke-width:1.3}
+.visual .gridline{stroke:#a0e1d34a;stroke-width:1}
+.visual .orbit{fill:none;stroke:#84dbc5;stroke-width:1.7;stroke-dasharray:5 6}
+.visual .trail{fill:none;stroke:#79e7cf;stroke-width:4;stroke-linecap:round;opacity:.3}
+.visual .halo{fill:#a9efd2;opacity:.17}
+.visual .particle{fill:#d6ffe4;filter:drop-shadow(0 0 9px #b2ffe0)}
+.visual .svgtext{fill:#d5e8e7;font:15px Georgia,"Noto Serif TC",serif}
+.caption{margin:14px 3px 0;color:#b9d7d7;font-size:.82rem;line-height:1.5}
+.caption button{
+  background:none;border:none;padding:0;color:#aeefd9;font-weight:600;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+}
+
+/* Home Content & Search (Original Layout) */
+.content{padding:74px 0 92px}
+.course-search{max-width:42rem;margin-bottom:32px}
+.course-search label{display:block;margin-bottom:6px;font-weight:700}
+.course-search input{
+  width:100%;padding:10px 14px;border:1px solid #a9c5ca;border-radius:9px;
+  background:white;color:var(--ink);
+}
+.course-search .filter-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--muted);font-size:.82rem;font-weight:600;cursor:pointer;
+  transition:all .15s;
+}
+.chip.active,.chip:hover{background:#0d2331;color:#fff;border-color:#0d2331}
+.search-status{margin:5px 0 0;color:var(--muted);font-size:.9rem}
+.search-status:empty{margin:0}
+.course-search + .section{margin-top:0}
+
+.section{margin-top:70px;scroll-margin-top:26px}
+.section:first-child{margin-top:0}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:23px}
+.section-heading .label{
+  display:block;margin-bottom:9px;color:var(--teal);
+  font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+}
+h2{margin:0;font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.14}
+.section-heading p{max-width:36ch;margin:0 0 4px;color:var(--muted);font-size:.95rem}
+
+/* Cards (Exact Original Proportions) */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.card{
+  position:relative;display:flex;flex-direction:column;min-height:244px;
+  overflow:hidden;padding:24px;border:1px solid var(--line);border-radius:15px;
+  background:#fff;text-decoration:none;text-align:left;cursor:pointer;
+  box-shadow:0 5px 20px #15384208;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);border-color:#83c8bd;box-shadow:0 15px 32px #15384218}
+.card .glyph{
+  display:grid;place-items:center;width:54px;height:54px;margin-bottom:19px;
+  border-radius:13px;background:#e8f4f0;color:#117970;
+  font:italic 1.35rem Georgia,serif;flex-shrink:0;
+}
+.card .done-badge{
+  position:absolute;top:18px;right:18px;z-index:2;
+  display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;
+  background:#e1f6ec;color:var(--ok);font-size:.74rem;font-weight:700;
+}
+.card h3{position:relative;z-index:1;margin:0 0 9px;font-size:1.18rem;line-height:1.32;letter-spacing:-.025em;color:var(--ink)}
+.card p{position:relative;z-index:1;margin:0 0 18px;color:var(--muted);font-size:.91rem;line-height:1.53}
+.card .open{position:relative;z-index:1;margin-top:auto;color:#08756c;font-size:.86rem;font-weight:750}
+
+/* Practice Grid (Exact Original 2-column with glyph on RIGHT) */
+.practice-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.practice-grid .card{
+  min-height:238px;display:grid;grid-template-columns:1fr 76px;gap:16px;
+  background:#ecf5f1;border-color:#cbded7;
+}
+.practice-grid .card:nth-child(2){background:#fff8e9;border-color:#e7dcc0}
+.practice-grid .card .glyph{
+  grid-column:2;grid-row:1 / span 3;width:72px;height:72px;margin:2px 0 0;
+  background:#ffffffac;font-size:1.8rem;
+}
+.practice-grid .card h3,.practice-grid .card p,.practice-grid .card .open{grid-column:1}
+.practice-grid .card h3{grid-row:1;align-self:end;font-size:1.4rem;margin-top:22px}
+.practice-grid .card p{grid-row:2;max-width:39ch}
+.practice-grid .card .open{grid-row:3}
+.practice-grid .card .done-badge{top:14px;right:14px}
+
+.card.purple .glyph{background:#eceafa;color:#5f62a0}
+.card.amber .glyph{background:#fff0d8;color:#aa652b}
+.card.blue .glyph{background:#e8f0fa;color:#3a6b9d}
+.card.feature{background:linear-gradient(145deg,#ecf6f5,#fff 65%)}
+.card.feature:after{
+  content:"";position:absolute;right:-52px;top:-40px;width:160px;height:160px;
+  border:1px solid #61bbaa48;border-radius:50%;
+  box-shadow:0 0 0 25px #8cd1c316,0 0 0 50px #8cd1c30e;pointer-events:none;
+}
+.card[hidden]{display:none}
+
+/* Lesson Detail View */
+#lesson-view{padding:32px 0 84px}
+.lesson-topbar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  margin-bottom:24px;
+}
+.back-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:9px 16px;
+  border-radius:10px;border:1px solid #b9d2d4;background:#fff;
+  color:var(--navy);font-weight:700;font-size:.9rem;cursor:pointer;
+}
+.back-btn:hover{background:#eaf3f3}
+.mark-done-btn{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 16px;
+  border-radius:10px;border:1px solid var(--teal);background:#fff;
+  color:var(--teal);font-weight:700;font-size:.9rem;cursor:pointer;
+}
+.mark-done-btn.is-done{background:var(--ok);border-color:var(--ok);color:#fff}
+
+.lesson-hero{
+  background:linear-gradient(130deg,#102937,#18424e);
+  color:#f5fbf9;border-radius:20px;padding:30px 32px;margin-bottom:26px;
+  box-shadow:0 16px 40px #0d233120;
+}
+.lesson-hero-top{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.lesson-hero .glyph-lg{
+  display:grid;place-items:center;width:58px;height:58px;border-radius:14px;
+  background:#ffffff1c;border:1px solid #a9ead466;color:#a9ead4;
+  font:italic 1.55rem Georgia,serif;flex-shrink:0;
+}
+.lesson-hero .badge-cat{
+  display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.1em;
+  color:#9ce6d4;text-transform:uppercase;margin-bottom:4px;
+}
+.lesson-hero h1{font-size:clamp(1.7rem,3.4vw,2.55rem);margin:0 0 4px;line-height:1.22}
+.lesson-hero .en-title{color:#a8cad0;font-size:.95rem;margin:0}
+.one-liner{
+  margin-top:16px;padding:14px 18px;border-radius:12px;
+  background:#ffffff12;border-left:4px solid #a9ead4;
+  color:#eefaf7;font-size:1.02rem;line-height:1.7;
+}
+
+/* Lesson Blocks */
+.lesson-grid{display:grid;grid-template-columns:1fr;gap:22px}
+.panel{
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:24px 26px;box-shadow:0 4px 18px #15384208;
+}
+.panel h2{font-size:1.38rem;margin:0 0 14px;color:var(--navy);display:flex;align-items:center;gap:9px}
+.analogy-box{
+  background:linear-gradient(145deg,#f1faf6,#f9fdfb);
+  border:1px solid #c6e6da;border-radius:14px;padding:20px 22px;
+}
+.analogy-box h3{margin:0 0 8px;color:#0e645c;font-size:1.08rem}
+.analogy-box p{margin:0;color:#274652;line-height:1.85;font-size:.97rem}
+
+/* Formula & Concept Cards */
+.concept-list{display:grid;gap:16px}
+.concept-item{
+  border:1px solid #dfecec;border-radius:14px;padding:18px 20px;background:#fbfdfd;
+}
+.concept-item h3{margin:0 0 8px;font-size:1.1rem;color:var(--navy)}
+.formula-box{
+  margin:10px 0 12px;padding:12px 16px;border-radius:10px;
+  background:#0f2836;color:#d9fff2;
+  font-family:Georgia,"Cambria Math","Times New Roman",serif;
+  font-size:1.12rem;letter-spacing:.02em;overflow-x:auto;
+}
+.breakdown{display:grid;gap:6px;margin:10px 0 12px;padding-left:0;list-style:none}
+.breakdown li{
+  display:flex;gap:10px;align-items:baseline;font-size:.93rem;
+  background:#fff;border:1px solid #e6f0f0;border-radius:8px;padding:7px 11px;
+}
+.breakdown .sym{
+  font-family:Georgia,serif;font-weight:700;color:var(--teal);
+  min-width:74px;flex-shrink:0;
+}
+.concept-detail{margin:8px 0 0;font-size:.95rem;color:#2c4855;line-height:1.78}
+.pitfall{
+  margin-top:10px;padding:9px 13px;border-radius:9px;
+  background:#fff6ea;border-left:3px solid #d48232;
+  font-size:.88rem;color:#6e4015;
+}
+
+/* Comparison Table */
+.table-wrap{overflow-x:auto;margin-top:10px}
+table.qm-table{width:100%;border-collapse:collapse;font-size:.92rem}
+table.qm-table th,table.qm-table td{
+  padding:10px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;
+}
+table.qm-table th{background:#eef5f5;color:var(--navy);font-weight:750}
+table.qm-table tr:last-child td{border-bottom:none}
+
+/* Interactive Lab */
+.sim-panel{
+  background:linear-gradient(180deg,#ffffff,#f7fbfb);
+  border:1.5px solid #b5dad4;
+}
+.sim-controls{
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  padding:14px 16px;border-radius:12px;background:#eef6f5;margin-bottom:16px;
+}
+.ctrl-group{display:flex;flex-direction:column;gap:4px;min-width:155px;flex:1}
+.ctrl-group label{font-size:.83rem;font-weight:700;color:var(--navy);display:flex;justify-content:space-between}
+.ctrl-group input[type="range"]{width:100%;accent-color:var(--teal);cursor:pointer}
+.sim-btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.sim-btn{
+  padding:8px 14px;border-radius:9px;border:1px solid #9cc9c2;
+  background:#fff;color:var(--navy);font-size:.88rem;font-weight:700;cursor:pointer;
+  transition:all .15s;
+}
+.sim-btn:hover{background:#e1f3ef}
+.sim-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.sim-stage{
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.85fr);
+  gap:16px;align-items:start;
+}
+.canvas-box{
+  background:#0f2532;border-radius:14px;padding:12px;
+  border:1px solid #234656;position:relative;
+}
+.canvas-box canvas{display:block;width:100%;height:auto;border-radius:8px}
+.readout-box{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:16px;font-size:.9rem;line-height:1.68;
+}
+.readout-metric{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:6px 0;border-bottom:1px dashed #e2eded;
+}
+.readout-metric:last-child{border-bottom:none}
+.readout-metric strong{color:var(--teal);font-family:Georgia,serif;font-size:1rem}
+.matrix-grid{
+  display:inline-grid;gap:4px;padding:8px 12px;
+  border-left:2px solid var(--navy);border-right:2px solid var(--navy);
+  border-radius:6px;background:#f7fbfb;font-family:Georgia,serif;margin:6px 0;
+}
+.matrix-cell{padding:4px 10px;text-align:center;border-radius:5px;min-width:54px}
+.matrix-cell.hl{background:#c8f3e4;font-weight:750;color:#0a524b}
+
+/* Quiz & Practice Studio */
+.quiz-card{
+  border:1px solid #d8e8e8;border-radius:14px;padding:18px 20px;margin-bottom:14px;background:#fcffff;
+}
+.quiz-q{font-weight:750;color:var(--navy);margin-bottom:12px;font-size:.98rem}
+.quiz-opts{display:grid;gap:8px}
+.quiz-opt{
+  text-align:left;padding:10px 14px;border-radius:10px;
+  border:1px solid #cadede;background:#fff;color:var(--ink);
+  cursor:pointer;font-size:.93rem;transition:all .15s;
+}
+.quiz-opt:hover{border-color:var(--teal);background:#f0faf7}
+.quiz-opt.correct{border-color:var(--ok);background:#e3f7ee;color:#0b5236;font-weight:700}
+.quiz-opt.wrong{border-color:var(--danger);background:#fdeeee;color:#7e1f1f}
+.quiz-feedback{
+  margin-top:11px;padding:11px 14px;border-radius:10px;font-size:.9rem;line-height:1.65;
+  background:#eef6f6;color:var(--navy);display:none;
+}
+.quiz-feedback.show{display:block}
+.hint-box{
+  margin-top:10px;padding:10px 13px;border-radius:9px;
+  background:#fff9ec;border:1px solid #edd9ad;font-size:.88rem;color:#6c4814;display:none;
+}
+.hint-box.show{display:block}
+
+/* Lesson Footer Nav */
+.lesson-nav-bottom{
+  display:flex;justify-content:space-between;gap:14px;margin-top:28px;flex-wrap:wrap;
+}
+.lesson-nav-btn{
+  flex:1;min-width:220px;padding:14px 18px;border-radius:13px;
+  border:1px solid var(--line);background:#fff;text-align:left;cursor:pointer;
+  transition:all .15s;
+}
+.lesson-nav-btn:hover{border-color:var(--teal);transform:translateY(-2px)}
+.lesson-nav-btn span{display:block;font-size:.78rem;color:var(--muted);margin-bottom:3px}
+.lesson-nav-btn strong{font-size:.98rem;color:var(--navy)}
+
+/* Footer (Original Style) */
+footer{border-top:1px solid var(--line);background:#edf3f3;color:var(--muted);font-size:.88rem;padding:24px 0}
+footer .license-notice{
+  box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:12px;
+  width:calc(100% - 40px);max-width:1120px;margin:0 auto;padding:20px 0 6px;
+  border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);
+  font-size:12px;line-height:1.6;text-align:center;letter-spacing:.01em;
+}
+footer .license-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 18px}
+footer .license-badge{
+  display:inline-block;padding:5px 12px;
+  border:1px solid color-mix(in srgb,currentColor 25%,transparent);
+  border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.04em;
+}
+footer .footer-back-top{
+  display:block;width:fit-content;margin:18px auto 0;
+  color:inherit;font-size:12px;text-decoration:none;text-underline-offset:4px;
+}
+footer .footer-back-top:hover{text-decoration:underline}
+
+@media(max-width:920px){
+  .hero .wrap{grid-template-columns:1fr;gap:34px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sim-stage{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .wrap{width:calc(100% - 28px)}
+  .site-nav{gap:11px;font-size:.82rem}
+  .progress-pill{display:none}
+  .course-search{max-width:100%}
+  .section-heading{flex-direction:column;align-items:start;gap:8px}
+  .grid,.practice-grid{grid-template-columns:1fr}
+  .card{min-height:0}
+  .lesson-hero{padding:22px 20px}
+  .panel{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <button type="button" class="brand" id="brand-home" aria-label="返回量子力學互動課堂首頁">
+      <span class="brand-mark" aria-hidden="true">ψ</span>
+      <span>量子力學互動課堂</span>
+    </button>
+    <nav class="site-nav" aria-label="主要導覽">
+      <button type="button" class="nav-btn" data-nav="practice">實作練習室</button>
+      <button type="button" class="nav-btn" data-nav="lessons">核心課程</button>
+      <button type="button" class="nav-btn" data-nav="advanced">進階專題</button>
+      <span class="progress-pill" id="progress-pill">已掌握 0 / 21</span>
+    </nav>
+  </div>
+</header>
+
+<main id="home-view">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">直覺化・白話拆解・全繁體中文</p>
+        <h1 id="page-title">輕鬆搞懂<br><em>量子力學</em></h1>
+        <p>完整對應原版 21 個互動單元，改以最易懂的繁體中文、生活比喻與逐符號公式拆解重新打造——你可以親手拖動滑桿、觀察波函數演化，並即時測驗自己的理解。</p>
+        <div class="hero-actions">
+          <a class="primary" href="#lessons">探索 18 堂核心課程</a>
+          <a class="secondary" href="#practice">進入實作練習室</a>
+        </div>
+      </div>
+      <div class="visual" aria-label="同調態在相空間中隨諧振子演化的互動動畫">
+        <div class="visual-top">
+          <span>同調態・諧振子時間演化</span>
+          <span>Δx Δp = ℏ/2</span>
+        </div>
+        <svg viewBox="0 0 440 360" role="img" aria-label="同調態波包中心在相空間做圓周運動">
+          <defs>
+            <radialGradient id="cloud">
+              <stop stop-color="#a4efd5" stop-opacity=".72"/>
+              <stop offset="1" stop-color="#a4efd5" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path class="gridline" d="M20 95H420M20 180H420M20 265H420M110 20V340M220 20V340M330 20V340"/>
+          <path class="axis" d="M20 180H420M220 20V340"/>
+          <circle class="orbit" cx="220" cy="180" r="113"/>
+          <path class="trail" id="hero-trail"/>
+          <circle class="halo" id="hero-halo" r="43"/>
+          <circle id="hero-cloud" r="76" fill="url(#cloud)"/>
+          <circle class="particle" id="hero-particle" r="7"/>
+          <text class="svgtext" x="336" y="168">無因次位置 x</text>
+          <text class="svgtext" x="230" y="36">無因次動量 p</text>
+        </svg>
+        <p class="caption">在諧振子哈密頓量下，同調態波包的中心沿圓周穩定公轉，不確定圓半徑始終維持最小值 ℏ/2。<button type="button" id="hero-open-coherent">立即探索這堂課 →</button></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="content wrap">
+    <div class="course-search" role="search">
+      <div>
+        <label for="lesson-search">搜尋課程或觀念關鍵字（支援中英文）</label>
+        <input type="search" id="lesson-search" placeholder="試試輸入：密度矩陣、自旋、不確定原理、POVM、海森堡、Bloch..." autocomplete="off">
+      </div>
+      <div class="filter-chips" role="group" aria-label="分類篩選">
+        <button type="button" class="chip active" data-filter="all">全部 (21)</button>
+        <button type="button" class="chip" data-filter="practice">練習室 (2)</button>
+        <button type="button" class="chip" data-filter="lessons">核心課 (18)</button>
+        <button type="button" class="chip" data-filter="advanced">進階 (1)</button>
+      </div>
+      <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <section class="section" id="practice" aria-labelledby="practice-title">
+      <div class="section-heading">
+        <div>
+          <span class="label">邊做邊學</span>
+          <h2 id="practice-title">實作練習室</h2>
+        </div>
+        <p>親手演算 Bra–Ket 代數、對易子、矩陣運算與期望值，每題附逐步提示與白話詳解。</p>
+      </div>
+      <div class="practice-grid" id="grid-practice"></div>
+    </section>
+
+    <section class="section" id="lessons" aria-labelledby="lessons-title">
+      <div class="section-heading">
+        <div>
+          <span class="label">完整課程收錄</span>
+          <h2 id="lessons-title">核心觀念探索</h2>
+        </div>
+        <p>挑選感興趣的主題，每一課皆含生活比喻、公式拆解、專屬互動模擬器與隨堂測驗。</p>
+      </div>
+      <div class="grid" id="grid-lessons"></div>
+    </section>
+
+    <section class="section" id="advanced" aria-labelledby="advanced-title">
+      <div class="section-heading">
+        <div>
+          <span class="label">超越基礎課程</span>
+          <h2 id="advanced-title">進階專題</h2>
+        </div>
+        <p>深入探討古典力學與量子力學在相空間中的深層數學連結與微妙差異。</p>
+      </div>
+      <div class="grid" id="grid-advanced"></div>
+    </section>
+  </div>
+</main>
+
+<section id="lesson-view" class="wrap" hidden aria-live="polite"></section>
+
+<footer>
+  <div class="license-notice">
+    <span>教學內容・完整對應 Get Comfortable with QM 全部 21 單元（繁體中文精解重構版）</span>
+    <div class="license-links">
+      <span class="license-badge">CC BY-NC-SA 4.0</span>
+    </div>
+  </div>
+  <a class="footer-back-top" href="#" id="back-top-link">回到頂端 ↑</a>
+</footer>
+
+<script>
+(() => {
+const LESSONS = [
+  /* ===================== 01 PRACTICE ===================== */
+  {
+    id: 'qm-maths-exercises',
+    section: 'practice',
+    glyph: '⟨ψ|',
+    theme: '',
+    title: '量子力學數學練習室',
+    enTitle: 'Quantum Mechanics Practice Studio',
+    subtitle: '練習 Bra–Ket 代數、基底展開、對易子、跡數、伴隨算符、測量機率與量子動力學。',
+    keywords: 'linear algebra bra ket basis commutators trace adjoints measurement probabilities 練習 線性代數 內積 正規化 對易子 跡數 伴隨',
+    oneLiner: '量子力學的語言就是複數向量空間的線性代數：把態想成箭頭（Ket）、把測量想成投影、把物理變化想成矩陣作用。',
+    analogy: {
+      title: '把 Bra–Ket 想像成「鑰匙與鎖孔」的幾何配對',
+      body: '右矢 |ψ⟩ 就像一把代表系統狀態的立體鑰匙，左矢 ⟨φ| 則是我們想檢測的「鎖孔」。當你把鎖孔和鑰匙合在一起寫成 ⟨φ|ψ⟩（內積），得到的複數就代表「鑰匙跟鎖孔有多吻合」；而吻合度的絕對值平方 |⟨φ|ψ⟩|²，就是你在測量中實際看到結果 φ 的機率！'
+    },
+    simType: 'practice-maths',
+    concepts: [
+      {
+        title: '1. 內積、正規化與波恩法則',
+        formula: '⟨φ|ψ⟩ = ∑ᵢ φᵢ* ψᵢ ，  ⟨ψ|ψ⟩ = 1 ，  P(φ) = |⟨φ|ψ⟩|²',
+        breakdown: [
+          ['φᵢ*', '左矢 ⟨φ| 必須對係數取「複數共軛」（把 i 變成 −i）再轉置。'],
+          ['⟨ψ|ψ⟩ = 1', '正規化條件：所有可能結果的機率加起來必須剛好等於 100%。'],
+          ['|⟨φ|ψ⟩|²', '機率振幅 ⟨φ|ψ⟩ 的模平方，才是實驗中量到的機率。']
+        ],
+        detail: '初學者最常忘記在轉成左矢 ⟨ψ| 時把虛數單位 i 變號。記住：Ket 是行向量，Bra 是「共軛轉置」後的列向量。',
+        pitfall: '常見誤區：把 ⟨ψ|ψ⟩ 算成 (i)² = −1。正確做法是 i* · i = (−i)(i) = +1，機率永遠是非負實數！'
+      },
+      {
+        title: '2. 對易子、跡數與厄米伴隨',
+        formula: '[A, B] = AB − BA ，  Tr(A) = ∑ᵢ Aᵢᵢ ，  (AB)† = B† A†',
+        breakdown: [
+          ['[A, B]', '衡量「先做 B 再做 A」與「先做 A 再做 B」的差異；若為 0 稱兩算符對易（可同時精確測量）。'],
+          ['Tr(A)', '矩陣主對角線元素總和，具有循環不變性 Tr(ABC) = Tr(CAB)，且與基底選擇無關。'],
+          ['(AB)† = B†A†', '取伴隨（共軛轉置）時，算符相乘的順序一定要倒過來，就像「先穿襪再穿鞋，脫的時候要反過來」。']
+        ],
+        detail: '這三個工具貫穿整門量子力學：對易子決定不確定原理與時間演化，跡數用於計算密度矩陣期望值 ⟨A⟩ = Tr(ρA)，伴隨則決定算符是否對應真實可觀測量（A† = A）。'
+      }
+    ],
+    quiz: [
+      {
+        q: '若 |ψ⟩ = (1/√5)[1, 2i]ᵀ，則對應的左矢 ⟨ψ| 為何？',
+        options: ['(1/√5)[1, 2i]', '(1/√5)[1, −2i]', '(1/√5)[−1, 2i]', '(1/5)[1, −2i]'],
+        ans: 1,
+        explain: '左矢是右矢的共軛轉置（轉成列向量並把 i 變 −i），因此 2i 變成 −2i，正規化係數 1/√5 為實數保持不變。'
+      }
+    ]
+  },
+
+  /* ===================== 02 PRACTICE ===================== */
+  {
+    id: 'expectation-values-and-operators',
+    section: 'practice',
+    glyph: '⟨A⟩',
+    theme: '',
+    title: '期望值與算符練習',
+    enTitle: 'Expectation Values & Operators',
+    subtitle: '專注訓練矩陣計算、波恩法則、本徵值機率分佈與期望值／標準差的實戰演練。',
+    keywords: 'Born rule observable mean eigenvalue probability expectation value variance 期望值 算符 波恩法則 本徵值 變異數 標準差',
+    oneLiner: '期望值 ⟨A⟩ 不是單次測量會看到的數值，而是把同一量子態重複準備、測量無數次後的「長期平均值」。',
+    analogy: {
+      title: '擲一顆不公正的骰子：平均值不一定出現在骰面上',
+      body: '擲一顆公平六面骰子的平均值是 3.5，但你永遠不可能在單次投擲中擲出 3.5！量子力學裡的期望值 ⟨A⟩ 完全一樣：單次測量只會跳出算符 A 的某個本徵值 aₙ，而 ⟨A⟩ = ∑ P(aₙ)·aₙ 則是大量重複實驗後的平均結果。'
+    },
+    simType: 'practice-expectation',
+    concepts: [
+      {
+        title: '期望值的兩種等價算法',
+        formula: '⟨A⟩ = ⟨ψ|A|ψ⟩ = ∑ₙ |⟨aₙ|ψ⟩|² aₙ',
+        breakdown: [
+          ['⟨ψ|A|ψ⟩', '矩陣三明治算法：左矢 × 矩陣 × 右矢，不必先求本徵值就能直接算出平均值。'],
+          ['∑ₙ P(aₙ) aₙ', '機率加權算法：先展開成 A 的本徵態基底，再把「各本徵值 × 對應機率」相加。'],
+          ['ΔA = √(⟨A²⟩ − ⟨A⟩²)', '不確定度（標準差）：若 |ψ⟩ 剛好是 A 的本徵態，則 ΔA = 0（每次測都得同一結果）。']
+        ],
+        detail: '考試時如果題目已經給你矩陣與行向量，直接算 ⟨ψ|A|ψ⟩ 最快；如果題目已經給你本徵態展開，用機率加權和更直覺，還能順便確認每次測量可能出現的值。',
+        pitfall: '重要觀念：只有在 ΔA = 0（亦即 |ψ⟩ 本身就是 A 的本徵態）時，單次測量才會「必定」等於 ⟨A⟩。'
+      }
+    ],
+    quiz: [
+      {
+        q: '若量子位元處於 |+⟩ = (|0⟩ + |1⟩)/√2，測量 σ_z（本徵值 +1 與 −1）時，單次測量結果與期望值分別為何？',
+        options: ['單次必為 0，期望值為 0', '單次為 +1 或 −1 各 50%，期望值為 0', '單次必為 +1，期望值為 +1', '單次為 +1/√2，期望值為 1/2'],
+        ans: 1,
+        explain: '單次測量只能得到 σ_z 的本徵值 +1 或 −1，機率各為 |1/√2|² = 50%，因此長期平均期望值 ⟨σ_z⟩ = 0.5(+1) + 0.5(−1) = 0。'
+      }
+    ]
+  },
+
+  /* ===================== 03 PROJECTORS ===================== */
+  {
+    id: 'projectors-and-quantum-measurements',
+    section: 'lessons',
+    glyph: 'P',
+    theme: 'blue',
+    title: '投影算符與量子測量',
+    enTitle: 'Projectors and Quantum Measurements',
+    subtitle: '把幾何投影視覺化，並串聯測量機率、狀態更新、POVM 與相容可觀測量。',
+    keywords: 'projector projection measurement POVM PVM Born rule rank subspace orthogonal idempotent compatible commutator common eigenbasis eigenket sequential degeneracy 投影算符 測量 冪等 簡併 相容',
+    oneLiner: '投影算符 P 就是量子世界的「幾何影子機」：它把任意量子態壓扁到特定子空間裡，影子的長度平方就是測得該結果的機率。',
+    analogy: {
+      title: '偏振太陽眼鏡：濾過一次就定型，再濾第二次不會再變暗',
+      body: '想像一道斜向偏振的光通過垂直偏振片：通過後的光強度只剩原本的 cos²θ（這就是波恩法則！），而且出來的光已經完全變成垂直偏振。如果你在後面立刻再放一片一模一樣的垂直偏振片，光會 100% 通過不再改變——這就是投影算符的「冪等性」P² = P！'
+    },
+    simType: 'projectors',
+    concepts: [
+      {
+        title: '1. 投影算符的定義與兩大特徵',
+        formula: 'P = |u⟩⟨u|  （秩 1）  或  P = ∑_{k=1}^d |u_k⟩⟨u_k|  （簡併子空間）',
+        breakdown: [
+          ['P² = P', '冪等性 (Idempotent)：連續投影兩次與投影一次完全相同。'],
+          ['P† = P', '厄米性 (Hermitian)：正交投影算符必然是厄米算符，本徵值只有 0 或 1。'],
+          ['∑ᵢ Pᵢ = I', '完備性 (Completeness)：所有正交結果的投影算符加起來等於單位矩陣，保證總機率為 1。']
+        ],
+        detail: '當某個測量本徵值有簡併（多個正交態對應同一讀數）時，投影算符的秩 (rank) 大於 1，狀態會投影到整個簡併子空間中，而保留該子空間內的相對相位。'
+      },
+      {
+        title: '2. 投影測量 (PVM) vs. 廣義測量 (POVM) 與相容可觀測量',
+        formula: 'P(k) = ⟨ψ|E_k|ψ⟩ ， ∑_k E_k = I ， E_k ≥ 0 ；  [A, B] = 0 ⇔ 共同本徵基底',
+        breakdown: [
+          ['PVM', '標準投影測量，算符彼此正交 PᵢPⱼ = δᵢⱼPᵢ，結果數量最多等於空間維度。'],
+          ['POVM', '廣義測量，只需正半定且 ∑E_k = I，不要求彼此正交，結果數可多於系統維度（例如用輔助系統間接測量）。'],
+          ['[A, B] = 0', '相容可觀測量：兩算符共享一組共同本徵態，先測 A 再測 B 不會破壞 A 的結果。']
+        ],
+        detail: '連續測量 (Sequential measurement) 若遇到不相容算符（如 σ_z 與 σ_x），第二次測量會洗掉第一次的確定結果；但若 [A, B] = 0，兩者就能和平共存。'
+      }
+    ],
+    quiz: [
+      {
+        q: '下列哪一組條件同時滿足時，線性算符 P 才是一個正交投影算符？',
+        options: ['P² = I 且 P† = P', 'P² = P 且 P† = P', 'P² = 0 且 P† = −P', 'Tr(P) = 0 且 det(P) = 1'],
+        ans: 1,
+        explain: '正交投影算符必須同時滿足冪等性（P² = P，投兩次不變）與厄米性（P† = P，保證投影方向正交）。'
+      },
+      {
+        q: '關於 POVM 與標準投影測量 (PVM) 的差異，何者正確？',
+        options: ['POVM 的元素必須彼此正交', 'POVM 的測量結果數量可以超過希爾伯特空間的維度', 'PVM 不能計算測量機率', 'POVM 不需要滿足 ∑ E_k = I'],
+        ans: 1,
+        explain: 'POVM 放寬了正交性要求（只需 E_k ≥ 0 與 ∑E_k = I），因此單一量子位元（2 維）也能進行 3 種以上結果的廣義測量。'
+      }
+    ]
+  },
+
+  /* ===================== 04 FIVE POSTULATES ===================== */
+  {
+    id: 'qm-postulates',
+    section: 'lessons',
+    glyph: '|ψ⟩',
+    theme: 'blue',
+    title: '量子力學五大公設',
+    enTitle: 'The Five Postulates of Quantum Mechanics',
+    subtitle: '透過理論的五條核心規則，串連量子態、可觀測量、測量、時間演化與複合系統。',
+    keywords: 'axioms postulates foundations fundamental state ray Hilbert space observable self-adjoint Hermitian Born rule measurement POVM projector unitary evolution tensor product composite entanglement 五大公設 希爾伯特空間 厄米 波恩法則 么正演化 張量積 糾纏',
+    oneLiner: '整座量子力學大廈只建立在五條規則之上：態住在哪裡、物理量是什麼、測量怎麼出結果、時間怎麼走、多粒子怎麼拼起來。',
+    analogy: {
+      title: '就像西洋棋的規則手冊：只需五頁，就能下出千變萬化的棋局',
+      body: '學量子力學最怕見樹不見林。五大公設就是整套遊戲的規則書：(1) 棋盤是希爾伯特空間、棋子狀態是單位向量；(2) 裁判能問的問題是厄米算符；(3) 擲骰看結果照波恩法則並塌縮；(4) 沒人偷看時棋局按薛丁格方程式平順演化；(5) 兩個系統合體要用張量積，從而誕生量子糾纏！'
+    },
+    simType: 'postulates',
+    concepts: [
+      {
+        title: '公設一～三：態、可觀測量與測量',
+        formula: '|ψ⟩ ∈ ℋ (∥ψ∥=1) ；  A = A† ；  P(aₙ) = |⟨aₙ|ψ⟩|² ，  |ψ⟩ → Pₙ|ψ⟩ / √P(aₙ)',
+        breakdown: [
+          ['公設一（量子態）', '孤立系統的狀態由希爾伯特空間中的單位射線 |ψ⟩ 描述（全域相位 e^{iθ}|ψ⟩ 代表完全相同的物理態）。'],
+          ['公設二（可觀測量）', '真實物理量對應自伴／厄米算符 A = A†，保證本徵值皆為實數且本徵態構成正交完備基底。'],
+          ['公設三（測量與塌縮）', '測量結果必為本徵值，機率由波恩法則給出，且測量後系統狀態投影至對應本徵子空間。']
+        ],
+        detail: '全域相位 e^{iθ} 無法被任何測量區分，但「相對相位」（例如 (|0⟩ + e^{iφ}|1⟩)/√2 中的 φ）會主導干涉與實驗結果，這點極為關鍵！'
+      },
+      {
+        title: '公設四～五：時間演化與複合系統',
+        formula: 'iℏ ∂/∂t |ψ(t)⟩ = H|ψ(t)⟩  ⇔  |ψ(t)⟩ = U(t)|ψ(0)⟩ ；  ℋ_{AB} = ℋ_A ⊗ ℋ_B',
+        breakdown: [
+          ['公設四（么正演化）', '封閉系統在兩次測量之間遵循薛丁格方程式，演化算符 U(t) 為么正算符（U†U = I），永遠保持機率總和為 1。'],
+          ['公設五（複合系統）', '多個子系統的總狀態空間是各自的張量積 ℋ_A ⊗ ℋ_B；無法寫成 |ψ_A⟩⊗|ψ_B⟩ 的狀態就是「量子糾纏態」。']
+        ],
+        detail: '張量積讓維度呈指數爆炸：N 個量子位元不是 2N 維，而是 2^N 維！這正是量子計算強大潛力與量子糾纏的數學來源。'
+      }
+    ],
+    keyTable: {
+      headers: ['公設', '核心數學物件', '一句話物理意義'],
+      rows: [
+        ['公設一：狀態空間', '單位向量 |ψ⟩ ∈ ℋ', '系統所有資訊都編碼在複數向量方向中'],
+        ['公設二：可觀測量', '厄米算符 A = A†', '實驗儀器只能讀出實數本徵值'],
+        ['公設三：量子測量', '波恩法則與投影 Pₙ', '測量是機率性的，且會更新系統狀態'],
+        ['公設四：時間演化', '么正算符 U(t) = e^{−iHt/ℏ}', '沒被測量時，演化連續、可逆且保範數'],
+        ['公設五：複合系統', '張量積 ℋ_A ⊗ ℋ_B', '多粒子可形成不可拆分的糾纏態']
+      ]
+    },
+    quiz: [
+      {
+        q: '為什麼量子力學要求封閉系統的時間演化算符 U(t) 必須是么正的（U†U = I）？',
+        options: ['讓能量永遠等於零', '確保態向量的長度 ⟨ψ(t)|ψ(t)⟩ 隨時間始終維持為 1（機率守恆）', '讓波函數永遠是實數', '讓所有算符彼此對易'],
+        ans: 1,
+        explain: '⟨ψ(t)|ψ(t)⟩ = ⟨ψ(0)|U†U|ψ(0)⟩，唯有 U†U = I 才能保證總機率在任何時刻都守恆等於 1。'
+      }
+    ]
+  },
+
+  /* ===================== 05 MATRIX REPRESENTATION ===================== */
+  {
+    id: 'operator-matrix-representation',
+    section: 'lessons',
+    glyph: 'A',
+    theme: 'blue',
+    title: '量子算符的矩陣表示法',
+    enTitle: 'Matrix Representation of Quantum Operators',
+    subtitle: '學會逐欄讀懂算符矩陣、練習伴隨算符，並親手建構升降算符的矩陣形式。',
+    keywords: 'basis matrix elements dagger adjoint complex conjugate transpose creation annihilation ladder operator 矩陣表示 算符 基底 伴隨 升降算符 逐欄',
+    oneLiner: '想把抽象算符 A 寫成矩陣，只需記住一個口訣：「矩陣的第 j 欄，就是把 A 作用在第 j 個基底向量 |j⟩ 上的結果！」',
+    analogy: {
+      title: '把算符矩陣想像成一台「自動販賣機的價目對照表」',
+      body: '選定一組基底 {|1⟩, |2⟩, ...} 就像選定按鈕編號。你按第 1 顆鈕（輸入 |1⟩），機器吐出來的組合 A|1⟩ 就直接寫進矩陣第 1 欄；按第 2 顆鈕（輸入 |2⟩），吐出來的 A|2⟩ 就寫進第 2 欄。因為算符是線性的，知道每顆基底鈕的輸出，你就完全掌握了這台機器！'
+    },
+    simType: 'matrix-rep',
+    concepts: [
+      {
+        title: '矩陣元素公式與「逐欄讀法」',
+        formula: 'A_{ij} = ⟨i|A|j⟩ ，  第 j 欄 = [ ⟨1|A|j⟩, ⟨2|A|j⟩, … ]ᵀ',
+        breakdown: [
+          ['列指標 i（左矢 ⟨i|）', '決定你在第幾橫列（輸出投影到哪個基底）。'],
+          ['欄指標 j（右矢 |j⟩）', '決定你在第幾直欄（輸入的是哪個基底）。'],
+          ['(A†)_{ij} = (A_{ji})*', '伴隨矩陣就是把原矩陣沿對角線翻轉（轉置），再把每個元素取複數共軛。']
+        ],
+        detail: '用這個口訣能秒寫任何矩陣！例如知道 σ_y|0⟩ = i|1⟩、σ_y|1⟩ = −i|0⟩，立刻把 [0, i]ᵀ 放第 1 欄、[−i, 0]ᵀ 放第 2 欄，完全不用死背。',
+        pitfall: '升降算符 a 與 a† 不是厄米算符（(a)† = a† ≠ a），它們的矩陣非零元素剛好位於主對角線的「右上方」與「左下方」互為轉置！'
+      }
+    ],
+    quiz: [
+      {
+        q: '若算符 A 在 {|0⟩, |1⟩} 基底下滿足 A|0⟩ = 3|1⟩、A|1⟩ = 2|0⟩，則 A 的矩陣為何？',
+        options: ['[[0, 2], [3, 0]]', '[[0, 3], [2, 0]]', '[[3, 0], [0, 2]]', '[[2, 0], [0, 3]]'],
+        ans: 0,
+        explain: '第 1 欄是 A|0⟩ = [0, 3]ᵀ，第 2 欄是 A|1⟩ = [2, 0]ᵀ，合起來就是第一列 [0, 2]、第二列 [3, 0]。'
+      }
+    ]
+  },
+
+  /* ===================== 06 AHARONOV-BOHM ===================== */
+  {
+    id: 'aharonov-bohm-effect',
+    section: 'lessons',
+    glyph: 'Φ',
+    theme: 'blue',
+    title: '阿哈羅諾夫－波姆效應',
+    enTitle: 'The Aharonov–Bohm Effect',
+    subtitle: '探索電磁位勢（純量位勢與向量位勢）如何即使在電場與磁場為零的區域，仍改變量子相位與干涉條紋。',
+    keywords: 'AB Aharonov Bohm magnetic electric scalar vector potential flux gauge phase interference solenoid ring 阿哈羅諾夫 波姆 磁通量 向量位勢 規範 干涉 螺線管',
+    oneLiner: '在古典物理裡位勢只是數學工具，但在量子力學中，即使電子全程沒碰到半點磁場 B，包圍住的磁通量 Φ 仍會透過向量位勢 A 移動干涉條紋！',
+    analogy: {
+      title: '繞著無風的颱風眼走兩條路：雖然沿途沒吹風，手錶卻出現時間差',
+      body: '把理想長螺線管想像成一個被完全圍起來的「旋轉水池」，管外磁場 B = 0 就像池外水面平靜。然而向量位勢 A 在管外依然繞著圈流動！電子分兩路繞過螺線管兩側，一條順著 A 走、一條逆著 A 走，匯合時兩束波的「量子時鐘（相位）」就差了 Δφ = qΦ/ℏ，讓螢幕上的亮暗干涉條紋整體平移！'
+    },
+    simType: 'aharonov-bohm',
+    concepts: [
+      {
+        title: '磁 AB 效應的相位差與規範不變性',
+        formula: 'Δφ = (q / ℏ) ∮ A · dl = (q / ℏ) Φ_B = 2π (Φ_B / Φ_0)',
+        breakdown: [
+          ['A', '磁向量位勢（B = ∇×A），在螺線管外部雖然 ∇×A = 0，但 A 本身不為零。'],
+          ['Φ_B = ∬ B · dS', '兩條電子路徑所包圍的總磁通量。'],
+          ['Φ_0 = h / |q|', '磁通量子：每增加一個 Φ_0，干涉條紋就剛好平移一整個週期（2π）回到原樣！']
+        ],
+        detail: '單一路徑的相位會隨規範轉換 A → A + ∇χ 改變，但兩條路徑的「閉合迴路積分」∮ A·dl 等於磁通量 Φ_B，是完全規範不變（Gauge-invariant）的可觀測物理量！'
+      },
+      {
+        title: '電 AB 效應（導電金屬管實驗）',
+        formula: 'Δφ_E = −(q / ℏ) ∫ [V₂(t) − V₁(t)] dt',
+        breakdown: [
+          ['金屬管屏蔽', '電子在兩根長金屬管內部飛行時，管內電場 E = 0（不受任何靜電力）。'],
+          ['脈衝電位 V(t)', '只在電子完全進入管內時才短暫開啟電位差，出來前關掉，結果匯合時依然出現純相位移動！']
+        ],
+        detail: '磁 AB 與電 AB 共同證明了：在量子力學中，電磁場的四維位勢 (V, A) 透過閉合時空迴路的相位差，具有超越局域場強 (E, B) 的拓撲物理實在性。'
+      }
+    ],
+    quiz: [
+      {
+        q: '在磁阿哈羅諾夫－波姆雙狹縫實驗中，當螺線管內磁通量從 0 緩慢增加到 Φ_0 / 2（半個磁通量子）時，螢幕中央原本的亮紋會變成什麼？',
+        options: ['完全不變，因為管外磁場 B = 0', '變成暗紋（破壞性干涉），因為兩路徑相位差變成 π', '所有干涉條紋完全消失', '亮紋強度變成原來的兩倍'],
+        ans: 1,
+        explain: 'Δφ = 2π(Φ_B / Φ_0) = 2π(1/2) = π，相位反相 180° 使原本的建設性干涉亮紋變成破壞性干涉暗紋。'
+      }
+    ]
+  },
+
+  /* ===================== 07 QUANTUM DYNAMICS ===================== */
+  {
+    id: 'quantum-dynamics',
+    section: 'lessons',
+    glyph: 'U(t)',
+    theme: 'blue',
+    title: '量子動力學：時間演化與雙重繪景',
+    enTitle: 'Quantum Dynamics — Time Evolution and Two Pictures',
+    subtitle: '探索時間演化算符、么正演化，以及薛丁格繪景與海森堡繪景如何給出完全相同的物理預測。',
+    keywords: 'Hamiltonian propagator time evolution Schrodinger Schrödinger Heisenberg pictures commutator pulse unitary 量子動力學 時間演化 哈密頓量 薛丁格繪景 海森堡繪景',
+    oneLiner: '哈密頓量 H 是時間演化的「引擎」；你可以選擇讓量子態轉動（薛丁格繪景），或讓測量座標軸反向轉動（海森堡繪景），兩者看到的實驗數據一模一樣。',
+    analogy: {
+      title: '旋轉木馬上的攝影機：是馬在轉，還是整個遊樂園在反向轉？',
+      body: '站在地面看旋轉木馬，你會說「木馬（量子態）隨時間旋轉，我的相機（算符）不動」——這就是薛丁格繪景。但如果你坐在木馬上拿著相機，你會說「我跟木馬（量子態）都沒動，是外面的世界（算符）在反方向旋轉！」——這就是海森堡繪景。無論哪種視角，拍出來的相對角度（期望值 ⟨A⟩(t)）分毫不差！'
+    },
+    simType: 'dynamics',
+    concepts: [
+      {
+        title: '時間演化算符 U(t) 與本徵態相位',
+        formula: 'U(t) = exp(−i H t / ℏ) （H 與時間無關時），  |ψ(t)⟩ = ∑ₙ cₙ e^{−i Eₙ t / ℏ} |Eₙ⟩',
+        breakdown: [
+          ['U(t)', '么正傳播子（Propagator），滿足 U(0) = I 與 U(t₁+t₂) = U(t₁)U(t₂)。'],
+          ['e^{−i Eₙ t / ℏ}', '每個能量本徵態都以正比於能量 Eₙ 的角頻率旋轉相位；不同能階間的「能量差」才決定干涉振盪頻率 ω = (E₂−E₁)/ℏ。']
+        ],
+        detail: '如果系統只處於單一能量本徵態 |Eₙ⟩，時間演化只會多出一個全域相位因子，所有物理量機率都不會隨時間改變，因此稱為「定態 (Stationary state)」。'
+      },
+      {
+        title: '薛丁格繪景 vs. 海森堡繪景的等價性',
+        formula: '⟨ψ_S(t)| A_S |ψ_S(t)⟩ = ⟨ψ(0)| U†(t) A_S U(t) |ψ(0)⟩ = ⟨ψ_H| A_H(t) |ψ_H⟩',
+        breakdown: [
+          ['薛丁格繪景 (S)', '態向量演化 |ψ_S(t)⟩ = U(t)|ψ(0)⟩，算符 A_S 通常固定不動。'],
+          ['海森堡繪景 (H)', '態向量凍結在 |ψ_H⟩ = |ψ(0)⟩，算符隨時間演化 A_H(t) = U†(t) A_S U(t)。']
+        ],
+        detail: '在數學上，兩者只差在「你把括號打在 U 與 |ψ⟩ 之間，還是打在 U 與 A 之間」。結合律保證所有期望值與測量機率在兩繪景中完全相等。'
+      }
+    ],
+    quiz: [
+      {
+        q: '若系統處於兩個能量本徵態的疊加 |ψ(0)⟩ = (|E₁⟩ + |E₂⟩)/√2，其可觀測量期望值振盪的角頻率取決於什麼？',
+        options: ['只取決於 E₁', '取決於能量總和 (E₁ + E₂)/ℏ', '取決於能量差 (E₂ − E₁)/ℏ', '永遠不會隨時間振盪'],
+        ans: 2,
+        explain: '交叉項會出現 e^{i(E₂−E₁)t/ℏ}，因此物理振盪頻率只取決於能階差 ΔE = E₂ − E₁，把所有能量同時平移常數不會改變任何物理現象。'
+      }
+    ]
+  },
+
+  /* ===================== 08 SELECTIVE MEASUREMENT ===================== */
+  {
+    id: 'selective-measurement',
+    section: 'lessons',
+    glyph: '|ψ⟩',
+    theme: 'feature',
+    title: '選擇性測量',
+    enTitle: 'Selective Measurements',
+    subtitle: '當我們真的「讀出」某個特定測量結果並篩選留下它時，量子態會發生什麼變化？',
+    keywords: 'measurement projection postselection post-selection collapse probability 選擇性測量 後選擇 塌縮 條件機率',
+    oneLiner: '選擇性測量就是「測完且只保留讀數為 k 的粒子」：狀態會投影到 P_k|ψ⟩ 並重新把長度拉回 1，以便預測下一次測量的條件機率。',
+    analogy: {
+      title: '史特恩－格拉赫實驗的「擋板過濾器」',
+      body: '一束自旋原子射過磁場分成「上」與「下」兩束。如果你拿一塊擋板把「下」那束全部擋掉，只讓「上」那束繼續飛往下一個儀器，這就是選擇性測量（後選擇 Post-selection）。通過擋板的粒子雖然數量變少了（只剩原來的 P(上) 比例），但「活下來的每顆粒子」現在都 100% 確定是自旋向上！'
+    },
+    simType: 'selective-meas',
+    concepts: [
+      {
+        title: '狀態更新公式（呂德斯規則 Lüders Rule）',
+        formula: '|ψ⟩  ──(測得結果 k，機率 p_k)──▶  |ψ_k\'⟩ = (P_k |ψ⟩) / √(⟨ψ|P_k|ψ⟩)',
+        breakdown: [
+          ['分子 P_k|ψ⟩', '把原本的量子態投影到符合結果 k 的子空間，砍掉所有不符的成分。'],
+          ['分母 √p_k', '重新正規化！因為投影後向量變短了，必須除以它的新長度 √p_k，讓新狀態的總機率重新等於 1。'],
+          ['選擇性 vs. 非選擇性', '「知道結果並篩選」得到純態 |ψ_k\'⟩；若「測了卻不看結果（把所有分支混在一起）」則得到混合態密度矩陣 ρ\' = ∑ P_k ρ P_k！']
+        ],
+        detail: '連續兩次選擇性測量的聯合機率滿足 P(a, b) = P(a) · P(b | a)，其中條件機率 P(b | a) 就是用更新後的態 |ψ_a\'⟩ 去算的波恩法則。'
+      }
+    ],
+    quiz: [
+      {
+        q: '在選擇性測量狀態更新公式 |ψ\'⟩ = P_k|ψ⟩ / √(⟨ψ|P_k|ψ⟩) 中，分母 √(⟨ψ|P_k|ψ⟩) 的作用是什麼？',
+        options: ['改變量子態的方向', '把投影後變短的向量重新正規化為長度 1', '把虛數相位消掉', '計算系統能量'],
+        ans: 1,
+        explain: '投影 P_k|ψ⟩ 的長度平方等於機率 p_k = ⟨ψ|P_k|ψ⟩ ≤ 1，除以 √p_k 才能讓更新後的態向量重新滿足 ⟨ψ\'|ψ\'⟩ = 1。'
+      }
+    ]
+  },
+];
+
+LESSONS.push(
+  /* ===================== 09 DENSITY MATRICES ===================== */
+  {
+    id: 'quantum-states-density-matrices',
+    section: 'lessons',
+    glyph: 'ρ',
+    theme: '',
+    title: '量子態、系綜與密度矩陣',
+    enTitle: 'Quantum States, Ensembles & Density Matrices',
+    subtitle: '比較純態與混合態、親手建立密度矩陣，並理解為何不同的製備方式能產生完全相同的測量統計。',
+    keywords: 'density matrix qubit Bloch sphere ball purity polarization superposition mixture reduced state partial trace tomography eigenvalues 密度矩陣 純態 混合態 布洛赫球 純度 偏跡 量子層析',
+    oneLiner: '密度矩陣 ρ 同時包裝了「量子疊加」與「古典機率無知」：主對角線是機率，非對角線則是量子干涉的同調性！',
+    analogy: {
+      title: '疊加態是「同時彈出和弦」，混合態是「閉眼盲抽單音唱片」',
+      body: '純態 |+⟩ = (|0⟩+|1⟩)/√2 就像同時按下鋼琴的 Do 與 Sol，兩音之間有固定相位會產生干涉（密度矩陣非對角項 ≠ 0）。而 50/50 混合態 ρ = ½|0⟩⟨0| + ½|1⟩⟨1| 就像丟硬幣決定今天只放 Do 或只放 Sol，沒有干涉（非對角項 = 0）！更神奇的是：50% |0⟩ + 50% |1⟩ 與 50% |+⟩ + 50% |−⟩ 雖然製備方式不同，密度矩陣卻都是 ½I，任何實驗都分辨不出差別！'
+    },
+    simType: 'density-matrix',
+    concepts: [
+      {
+        title: '密度矩陣的定義、性質與純度判準',
+        formula: 'ρ = ∑ᵢ pᵢ |ψᵢ⟩⟨ψᵢ| ，  Tr(ρ) = 1 ，  ρ = ρ† ≥ 0 ，  Tr(ρ²) ≤ 1',
+        breakdown: [
+          ['Tr(ρ²) = 1', '純態（Pure state）：位於布洛赫球「表面」（|r| = 1），系統資訊完全確定。'],
+          ['1/d ≤ Tr(ρ²) < 1', '混合態（Mixed state）：位於布洛赫球「內部」（|r| < 1）；球心 r = 0 為最大混合態 ρ = I/d。'],
+          ['⟨A⟩ = Tr(ρ A)', '密度矩陣的萬用期望值公式，純態與混合態一律適用！'],
+          ['偏跡 ρ_A = Tr_B(ρ_{AB})', '當兩粒子處於最大糾纏純態（如貝爾態）時，只看其中一顆粒子會得到最大混合態 ρ_A = ½I！']
+        ],
+        detail: '對單一量子位元，任何密度矩陣都可寫成 ρ = ½(I + r · σ)，其中布洛赫向量 r = (⟨σ_x⟩, ⟨σ_y⟩, ⟨σ_z⟩) 可透過沿三個軸測量的「量子態層析術 (Tomography)」完整重建。'
+      }
+    ],
+    quiz: [
+      {
+        q: '下列哪一個 2×2 矩陣代表一個「純態」？',
+        options: ['[[0.5, 0], [0, 0.5]]', '[[0.5, 0.5], [0.5, 0.5]]', '[[0.7, 0], [0, 0.3]]', '[[0.5, 0.2], [0.2, 0.5]]'],
+        ans: 1,
+        explain: '檢驗純度 Tr(ρ²)：[[0.5,0.5],[0.5,0.5]] 是 |+⟩⟨+|，其平方等於自己，Tr(ρ²) = 1；其餘選項的 Tr(ρ²) 均嚴格小於 1，皆為混合態。'
+      }
+    ]
+  },
+
+  /* ===================== 10 HEISENBERG PICTURE ===================== */
+  {
+    id: 'heisenberg-picture',
+    section: 'lessons',
+    glyph: 'Ȧ',
+    theme: 'blue',
+    title: '海森堡繪景',
+    enTitle: 'The Heisenberg Picture',
+    subtitle: '為什麼算符會隨時間改變？海森堡運動方程式又是從哪裡推導出來的？',
+    keywords: 'Schrödinger Schrodinger dynamics evolution observable commutator 海森堡繪景 運動方程式 對易子 守恆量 拉莫爾進動',
+    oneLiner: '在海森堡繪景中，量子態凍結在 t=0，反而是物理量算符隨時間演化，且滿足幾乎與古典力學如出一轍的運動方程式！',
+    analogy: {
+      title: '古典力學的「量子翻版」：用對易子取代帕松括號',
+      body: '在古典力學裡，位置 x(t) 和動量 p(t) 隨時間變化，牛頓告訴我們 dp/dt = F。海森堡繪景讓量子算符也像古典變數一樣隨時間運動：dA_H/dt = (i/ℏ)[H, A_H]！更棒的是，你一眼就能看出「誰是守恆量」：只要某個算符跟哈密頓量 H 對易（[H, A] = 0），它的時間導數立刻是零，永遠守恆！'
+    },
+    simType: 'heisenberg',
+    concepts: [
+      {
+        title: '海森堡運動方程式的推導與守恆律',
+        formula: 'A_H(t) = U†(t) A_S U(t)  ⇒  dA_H/dt = (i/ℏ)[H, A_H] + (∂A_S/∂t)_H',
+        breakdown: [
+          ['dU†/dt = +(i/ℏ)U†H', '對 A_H(t) = U† A_S U 使用乘法微分律，左右兩邊微分剛好湊出 U†(HA_S − A_SH)U。'],
+          ['(i/ℏ)[H, A_H]', '由哈密頓量驅動的內在量子演化；若 [H, A] = 0 且 A 不顯含時間，則 A_H(t) = A_H(0) 恆不變！'],
+          ['艾倫費斯特定理', '將方程式取期望值即可得 d⟨x⟩/dt = ⟨p⟩/m 與 d⟨p⟩/dt = ⟨−V\'(x)⟩，直接銜接牛頓第二定律！']
+        ],
+        detail: '以磁場中的自旋為例：H = (ℏω₀/2)σ_z。因為 [σ_z, σ_z] = 0，所以 σ_z(t) 守恆；而 [σ_z, σ_x] = 2iσ_y 讓 σ_x(t) 與 σ_y(t) 以角頻率 ω₀ 互相轉換，這正是拉莫爾進動 (Larmor precession)！'
+      }
+    ],
+    quiz: [
+      {
+        q: '若一個不顯含時間的可觀測量算符 A 與哈密頓量 H 滿足 [H, A] = 0，則在海森堡繪景中 A_H(t) 會如何變化？',
+        options: ['以指數衰減到零', '隨時間保持完全不變（守恆量）', '以正弦函數振盪', '變成非厄米算符'],
+        ans: 1,
+        explain: '代入海森堡運動方程式 dA_H/dt = (i/ℏ)[H, A_H] = 0，因此 A_H(t) = A_H(0) 為守恆量。'
+      }
+    ]
+  },
+
+  /* ===================== 11 BAKER-HAUSDORFF ===================== */
+  {
+    id: 'baker-hausdorff',
+    section: 'lessons',
+    glyph: '[A,B]',
+    theme: 'purple',
+    title: '貝克－豪斯多夫引理',
+    enTitle: 'Baker–Hausdorff Lemma',
+    subtitle: '看見「巢狀對易子」如何一步接一步地把微小的演化累積成有限的算符變換。',
+    keywords: 'BCH matrix exponential nested commutators conjugation 貝克 豪斯多夫 引理 矩陣指數 巢狀對易子 共軛變換',
+    oneLiner: '想計算 e^{iλG} A e^{−iλG} 這種夾心算符，不必真的去算矩陣指數，只需不斷跟生成元 G 取對易子就能展開出精確答案！',
+    analogy: {
+      title: '把算符變換想成「泰勒展開的接力賽」',
+      body: '記得微積分裡的泰勒展開嗎？知道函數在原點的值、一階導數、二階導數，就能推算出整個曲線。對算符 f(λ) = e^{iλG} A e^{−iλG} 來說，「對 λ 微分一次」剛好就等於「乘上 i 並跟 G 取一次對易子」！所以每一階導數就是多套一層對易子 [G, [G, ...]]，常常展開個兩三層就會自動循環（像 sin/cos）或直接歸零！'
+    },
+    simType: 'bch',
+    concepts: [
+      {
+        title: '貝克－豪斯多夫（BCH）共軛展開公式',
+        formula: 'e^{iλG} A e^{−iλG} = A + iλ[G, A] + ((iλ)²/2!)[G, [G, A]] + ((iλ)³/3!)[G, [G, [G, A]]] + …',
+        breakdown: [
+          ['第 0 階：A', '還沒演化（λ = 0）時的原始算符。'],
+          ['第 1 階：iλ[G, A]', '微小一步的線性變化量；若 [G, A] = 0，後面全部為零，算符完全不動！'],
+          ['特例：當 [A, B] 為常數', '若 [A, B] 與 A, B 皆對易，可得超好用公式 e^A e^B = e^{A+B} e^{½[A,B]}（常用於位移算符與相空間）！']
+        ],
+        detail: '這個引理是解海森堡繪景與自旋旋轉的神器！例如取 G = σ_z/2、A = σ_x：因為 [σ_z/2, σ_x] = iσ_y、[σ_z/2, σ_y] = −iσ_x，奇偶項立刻湊成 cos(λ)σ_x − sin(λ)σ_y！'
+      }
+    ],
+    quiz: [
+      {
+        q: '若算符 G 與 A 滿足 [G, A] = cI（其中 c 為常數，I 為單位算符），則 e^{iλG} A e^{−iλG} 展開到第幾階就會精確結束？',
+        options: ['第 0 階', '第 1 階（等於 A + iλcI）', '第 2 階', '無限多階都不會結束'],
+        ans: 1,
+        explain: '因為 [G, A] = cI 是常數倍單位矩陣，下一層巢狀對易子 [G, cI] = 0，因此第 2 階以後全部歸零！'
+      }
+    ]
+  },
+
+  /* ===================== 12 QUANTUM NUMBERS ===================== */
+  {
+    id: 'quantum-numbers',
+    section: 'lessons',
+    glyph: 'n, ℓ, m',
+    theme: 'blue',
+    title: '量子數與原子軌域',
+    enTitle: 'Quantum Numbers',
+    subtitle: '探索原子軌域、軌道角動量、自旋，以及量子數彼此之間嚴格的合法數值規則。',
+    keywords: 'quantum numbers atomic orbitals angular momentum spin principal magnetic orbital Pauli exclusion electron 量子數 原子軌域 角動量 主量子數 磁量子數 包立不相容',
+    oneLiner: '四個量子數 (n, ℓ, m_ℓ, m_s) 就像電子在原子裡的「四段式完整地址」，而且包立不相容原理規定：同一棟原子大樓裡，絕不能有兩顆電子住同一個地址！',
+    analogy: {
+      title: '原子大樓的門牌號碼：樓層、房型、房間朝向、上下舖',
+      body: '把原子想成一棟越往上越寬敞的大樓：主量子數 n 是「樓層（能量大小）」；角動量量子數 ℓ 是「房型形狀（s 球形、p 啞鈴、d 梅花、f 複雜瓣狀）」；磁量子數 m_ℓ 是「房間在空間的朝向（2ℓ+1 種）」；自旋量子數 m_s 則是每間房裡的「上下舖（+½ 或 −½，最多睡 2 顆電子）」！'
+    },
+    simType: 'quantum-numbers',
+    concepts: [
+      {
+        title: '四個量子數的合法範圍與物理意義',
+        formula: 'n ∈ {1,2,3,…} ， 0 ≤ ℓ ≤ n−1 ， −ℓ ≤ m_ℓ ≤ +ℓ ， m_s ∈ {−½, +½}',
+        breakdown: [
+          ['主量子數 n', '決定電子能階 E_n = −13.6 eV / n²（氫原子）與軌域整體尺寸；總節面數為 n − 1。'],
+          ['角動量量子數 ℓ', '決定軌道角動量大小 L = √(ℓ(ℓ+1)) ℏ 與軌域形狀（ℓ=0,1,2,3 對應 s,p,d,f），也等於角度節面數。'],
+          ['磁量子數 m_ℓ', '決定角動量在 z 軸的投影 L_z = m_ℓ ℏ，共有 2ℓ + 1 個簡併軌域（外加磁場時會產生季曼分裂）。'],
+          ['自旋量子數 m_s', '電子的內稟角動量投影 S_z = ±½ ℏ；配合包立不相容原理，第 n 殼層最多容納 2n² 顆電子！']
+        ],
+        detail: '注意「徑向節面數 = n − ℓ − 1」、「角度節面數 = ℓ」，兩者相加永遠等於 n − 1。節面越多，波函數彎曲越劇烈，動能與總能量就越高！'
+      }
+    ],
+    quiz: [
+      {
+        q: '下列哪一組 (n, ℓ, m_ℓ, m_s) 是「不合法」的電子量子數組合？',
+        options: ['(3, 2, −2, +½)', '(2, 1, 0, −½)', '(3, 3, 1, +½)', '(4, 0, 0, −½)'],
+        ans: 2,
+        explain: '角動量量子數 ℓ 的最大值只能到 n − 1。當 n = 3 時，ℓ 只能是 0, 1, 2，不可能出現 ℓ = 3（也就是沒有 3f 軌域）！'
+      }
+    ]
+  },
+
+  /* ===================== 13 CLEBSCH-GORDAN ===================== */
+  {
+    id: 'clebsch-gordan-coefficients',
+    section: 'lessons',
+    glyph: '⟨j₁j₂|J⟩',
+    theme: 'blue',
+    title: '克萊布希－戈登係數',
+    enTitle: 'Clebsch–Gordan Coefficients',
+    subtitle: '學會用降算符推導耦合角動量態，並輕鬆看懂克萊布希－戈登（CG）係數表。',
+    keywords: 'Clebsch Gordan CG angular momentum addition coupled uncoupled basis spin ladder coefficients 克萊布希 戈登 角動量相加 耦合基底 降算符',
+    oneLiner: 'CG 係數其實就是「兩種基底之間的翻譯字典」：把「兩粒子各自轉（非耦合基底）」翻譯成「系統整體轉（耦合基底）」。',
+    analogy: {
+      title: '雙人花式滑冰：分別看兩人動作，還是看整對搭檔的總旋轉？',
+      body: '描述兩位舞者時，你可以分別記錄「A 的轉速 m₁ 與 B 的轉速 m₂」（非耦合基底 |j₁,m₁; j₂,m₂⟩），也可以記錄「兩人的總角動量 J 與總投影 M」（耦合基底 |J,M⟩）。因為只是換了一套座標軸，兩套基底之間必然存在一個正交轉換矩陣——矩陣裡的每個數字 ⟨j₁,m₁; j₂,m₂ | J,M⟩ 就是克萊布希－戈登係數！'
+    },
+    simType: 'clebsch-gordan',
+    concepts: [
+      {
+        title: '角動量相加規則與降算符推導法',
+        formula: '|J, M⟩ = ∑_{m₁+m₂=M} ⟨j₁ m₁; j₂ m₂ | J M⟩ |j₁ m₁; j₂ m₂⟩ ，  |j₁ − j₂| ≤ J ≤ j₁ + j₂',
+        breakdown: [
+          ['選擇定則 1：M = m₁ + m₂', 'z 軸總投影必須嚴格守恆，不滿足此式的 CG 係數一律為 0！'],
+          ['選擇定則 2：三角不等式', '總角動量 J 從 j₁ + j₂ 每次減 1，一直到 |j₁ − j₂|，總狀態數永遠守恆：(2j₁+1)(2j₂+1) = ∑(2J+1)。'],
+          ['階梯推導法', '從最高態 |J_max, J_max⟩ = |j₁,j₁; j₂,j₂⟩ 出發，反覆作用總降算符 J_− = J₁_− + J₂_−，再對同一 M 的正交補空間取正交態即可求出所有 J！']
+        ],
+        detail: '讀 CG 係數表時有個經典陷阱：表格為了省空間，通常把根號省略不寫（並把正負號放在根號外面），例如表上寫 −1/3 其實代表 −√(1/3)！而且每一列與每一行的「平方和」都必須等於 1。'
+      }
+    ],
+    quiz: [
+      {
+        q: '將一個 j₁ = 1 的軌道角動量與一個 j₂ = ½ 的自旋角動量相加時，總角動量 J 可能有哪些數值？總共有幾個正交量子態？',
+        options: ['J = 3/2 或 1/2，共 6 個態', 'J = 1 或 0，共 4 個態', 'J = 3/2, 1, 1/2，共 9 個態', '只有 J = 3/2，共 4 個態'],
+        ans: 0,
+        explain: '由 |j₁−j₂| ≤ J ≤ j₁+j₂ 得 J = 1/2, 3/2。狀態總數 = (2×1+1)(2×½+1) = 3×2 = 6，且 (2×3/2+1) + (2×1/2+1) = 4 + 2 = 6 完全吻合！'
+      }
+    ]
+  },
+
+  /* ===================== 14 ADDING TWO SPINS ===================== */
+  {
+    id: 'adding-two-spins',
+    section: 'lessons',
+    glyph: '½ ⊗ ½',
+    theme: 'blue',
+    title: '雙自旋 1/2 粒子的合成',
+    enTitle: 'Adding Two Spin-½ Particles',
+    subtitle: '建構三重態與單重態，並探索總自旋、量子關聯測量與粒子交換對稱性。',
+    keywords: 'spin angular momentum addition composite tensor product triplet singlet coupled basis ladder operators exchange symmetry 雙自旋 三重態 單重態 交換對稱 糾纏',
+    oneLiner: '兩顆自旋 ½ 粒子合體後，原本的 4 個狀態會自然重組成「3 個對稱的三重態 (S=1)」與「1 個反對稱的單重態 (S=0)」！',
+    analogy: {
+      title: '同心協力（三重態）與完全唱反調（單重態）',
+      body: '兩顆電子像兩支微型指南針：如果兩支針傾向同方向對齊，總自旋就是 S = 1（三重態），無論交換 1 號和 2 號粒子，狀態都完全一樣（對稱）；但還有一個神奇的單重態 S = 0：(|↑↓⟩ − |↓↑⟩)/√2，總自旋為零，兩顆粒子無論沿哪個方向量測都永遠「一上一下完全反相關」，而且交換兩粒子會多出一個負號（反對稱）！'
+    },
+    simType: 'two-spins',
+    concepts: [
+      {
+        title: '三重態 (Triplet, S=1) 與單重態 (Singlet, S=0)',
+        formula: '½ ⊗ ½ = 1 ⊕ 0 ：  |1,0⟩ = (|↑↓⟩ + |↓↑⟩)/√2  ，  |0,0⟩ = (|↑↓⟩ − |↓↑⟩)/√2',
+        breakdown: [
+          ['三重態 (S = 1, 3 個態)', '|1,1⟩=|↑↑⟩、|1,0⟩=(|↑↓⟩+|↓↑⟩)/√2、|1,−1⟩=|↓↓⟩；粒子交換算符 P₁₂ 本徵值為 +1（對稱）。'],
+          ['單重態 (S = 0, 1 個態)', '|0,0⟩=(|↑↓⟩−|↓↑⟩)/√2；是最大糾纏態，粒子交換本徵值為 −1（反對稱），且在任何旋轉下都保持不變！'],
+          ['自旋耦合交互作用', '利用 S² = S₁² + S₂² + 2 S₁·S₂，可得 S₁·S₂ 在三重態為 +ℏ²/4、在單重態為 −3ℏ²/4，這正是氫原子 21 公分超精細分裂的來源！']
+        ],
+        detail: '對於兩顆全同費米子（如氦原子裡的兩顆電子），總波函數必須「空間 × 自旋」整體反對稱：因此若自旋處於反對稱單重態，空間波函數就必須對稱（兩電子能靠得更近）；反之自旋在三重態時，空間必須反對稱（交換力使它們彼此避開）。'
+      }
+    ],
+    quiz: [
+      {
+        q: '單重態 |0,0⟩ = (|↑↓⟩ − |↓↑⟩)/√2 在「交換兩顆粒子編號 (1 ↔ 2)」後會變成什麼？',
+        options: ['維持原樣 +|0,0⟩', '變號成為 −|0,0⟩（反對稱）', '變成三重態 |1,0⟩', '變成非糾纏態 |↑↓⟩'],
+        ans: 1,
+        explain: '交換 1 與 2 後 |↑↓⟩ 變 |↓↑⟩、|↓↑⟩ 變 |↑↓⟩，因此 (|↓↑⟩ − |↑↓⟩)/√2 = −|0,0⟩，為交換反對稱態。'
+      }
+    ]
+  },
+
+  /* ===================== 15 SCALARS VECTORS SPINORS ===================== */
+  {
+    id: 'scalars-vectors-spinors-rotations',
+    section: 'lessons',
+    glyph: '½',
+    theme: 'purple',
+    title: '純量、向量、旋量與旋轉',
+    enTitle: 'Scalars, Vectors, Spinors & Rotations',
+    subtitle: '旋轉一個自旋 ½ 量子態，親眼見證轉滿一圈（360°）與轉滿兩圈（720°）後究竟改變了什麼。',
+    keywords: 'angular momentum SU(2) Bloch sphere spinors rotation 旋量 旋轉 SU(2) SO(3) 720度 4pi 皮帶技巧',
+    oneLiner: '純量轉幾度都不變、向量轉 360° 復原，但量子世界的自旋 ½「旋量」轉 360° 會變負號，必須轉滿 720°（兩圈）才真正回到原點！',
+    analogy: {
+      title: '餐廳服務生的「托盤旋轉魔術」（皮帶技巧 Belt Trick）',
+      body: '試著手掌向上托著一杯水，水平旋轉 360°：杯子雖然朝向原本的方向，但你的手臂已經嚴重扭結了（這對應旋量的負號 −|ψ⟩）！這時候千萬別往回轉，繼續朝「同方向」再轉 360°（總共 720°），神奇的事發生了——你的手臂竟然自動解開回到自然狀態（+|ψ⟩）！這正是 SU(2) 雙重覆蓋 SO(3) 的幾何奧秘。'
+    },
+    simType: 'spinor-rot',
+    concepts: [
+      {
+        title: '三種幾何物件在旋轉 θ 下的變換規律',
+        formula: '純量：s\' = s ； 向量：v\' = R(θ)v ； 旋量：|ψ\'⟩ = e^{−i (θ/2) n̂·σ} |ψ⟩',
+        breakdown: [
+          ['半角因子 θ/2', '自旋 ½ 的旋轉算符裡出現的是 θ/2！當空間轉一圈 θ = 2π 時，e^{−iπ n̂·σ} = cos(π)I = −I，整個旋量乘上 −1！'],
+          ['轉兩圈 θ = 4π', 'e^{−i 2π n̂·σ} = cos(2π)I = +I，旋量才真正回到 +|ψ⟩。'],
+          ['實驗能測出負號嗎？', '單一孤立系統的 −1 是全域相位測不出來；但如果把一束中子分成兩路，只讓其中一路進磁場轉 360° 再匯合干涉，就會看到「亮紋變暗紋」的破壞性干涉——1975 年中子干涉實驗已直接證實！']
+        ],
+        detail: '在布洛赫球上，物理自旋方向（向量）轉 360° 就繞回球上同一點，但背後的希爾伯特空間態向量（旋量）相位只走了半圈，因此 SU(2) 群與 3D 旋轉群 SO(3) 是「二對一」的對應關係。'
+      }
+    ],
+    quiz: [
+      {
+        q: '將一個自旋 ½ 態向量繞 z 軸旋轉 2π（360°）後，態向量會變成什麼？這在干涉實驗中會有影響嗎？',
+        options: ['變回 +|ψ⟩，完全沒有任何效應', '變成 −|ψ⟩；單獨看無法察覺，但與未旋轉路徑干涉時會產生 180° 相位反轉', '變成正交態 |ψ_⊥⟩', '變成混合態'],
+        ans: 1,
+        explain: '旋轉 2π 會使自旋 ½ 旋量乘上 −1；若僅為孤立系統屬全域相位，但在雙路徑干涉實驗中會成為可觀測的相對相位差 π。'
+      }
+    ]
+  },
+
+  /* ===================== 16 INFINITESIMAL ROTATIONS ===================== */
+  {
+    id: 'infinitesimal-rotations-and-spin',
+    section: 'lessons',
+    glyph: 'δφ',
+    theme: 'blue',
+    title: '無窮小旋轉與自旋旋轉算符',
+    enTitle: 'Infinitesimal Rotations & Spin Rotation Operators',
+    subtitle: '從極微小的旋轉步進疊加出有限旋轉、活用包立矩陣歐拉恆等式，並探索任意軸上的自旋測量。',
+    keywords: 'infinitesimal rotation generator angular momentum Pauli matrices Euler identity exponential spin half eigenspinor measurement axis unitary 無窮小旋轉 生成元 包立矩陣 歐拉恆等式',
+    oneLiner: '角動量 J 就是「旋轉的生成元」：把 N 個微小旋轉 (I − i (φ/N) J_n/ℏ) 連乘起來，極限就自然長出指數旋轉算符 U = exp(−i φ n̂·J / ℏ)！',
+    analogy: {
+      title: '複利滾存公式 lim(1 + r/N)^N = e^r 的量子旋轉版',
+      body: '銀行把年利率切成 N 份每天計息，N 趨近無窮大就變成指數函數 e^r。量子旋轉一模一樣：把大角度 φ 切成 N 步微小旋轉 δφ = φ/N，每一步只對狀態做一點點微調 (I − i δφ n̂·J/ℏ)，連做 N 次就精確合成了有限旋轉算符 exp(−i φ n̂·J/ℏ)！'
+    },
+    simType: 'infinitesimal-rot',
+    concepts: [
+      {
+        title: '包立矩陣的歐拉恆等式（超強計算捷徑）',
+        formula: 'U(n̂, φ) = exp(−i (φ/2) n̂·σ) = cos(φ/2) I − i sin(φ/2) (n̂·σ)',
+        breakdown: [
+          ['關鍵性質 (n̂·σ)² = I', '因為任意單位向量 n̂ 與包立矩陣內積的平方永遠等於單位矩陣 I，泰勒展開自動拆成 cos 與 sin！'],
+          ['任意方向本徵旋量', '沿球座標 (θ, φ) 方向的自旋向上態為 |+n̂⟩ = cos(θ/2)|↑⟩ + e^{iφ}sin(θ/2)|↓⟩。'],
+          ['角度減半規律', '若粒子原本在 |↑⟩，沿與 z 軸夾角 θ 的方向測得「上」的機率是 cos²(θ/2)（而非古典投影 cos θ）！']
+        ],
+        detail: '只要背下包立歐拉恆等式，幾乎所有自旋 ½ 旋轉題、量子閘（RX, RY, RZ 閘）都能在兩行內直接寫出 2×2 矩陣！'
+      }
+    ],
+    quiz: [
+      {
+        q: '若一顆自旋 ½ 粒子初始處於 |↑_z⟩，現在沿著與 +z 軸夾角 θ = 60° 的方向測量自旋，測得「沿該方向向上」的機率為何？',
+        options: ['cos(60°) = 0.5', 'cos²(60°) = 0.25', 'cos²(30°) = 0.75', 'sin²(30°) = 0.25'],
+        ans: 2,
+        explain: '自旋 ½ 測量機率使用半角公式 P(+) = cos²(θ/2) = cos²(30°) = (√3/2)² = 3/4 = 0.75！'
+      }
+    ]
+  },
+
+  /* ===================== 17 TIME-ENERGY UNCERTAINTY ===================== */
+  {
+    id: 'time-energy-uncertainty',
+    section: 'lessons',
+    glyph: 'ΔE',
+    theme: 'amber',
+    title: '時間－能量不確定原理',
+    enTitle: 'Time–Energy Uncertainty',
+    subtitle: '能量標準差 ΔE 如何決定一個量子態發生顯著變化所需的「最快時間尺度」？',
+    keywords: 'energy variance Mandelstam Tamm standard deviation 時間能量不確定原理 曼德爾施塔姆 塔姆 量子速度極限 壽命',
+    oneLiner: '時間不是量子算符！ΔE·Δt ≥ ℏ/2 真正的意思是：「能量分佈越寬 (ΔE 越大)，系統就能演化得越快；若 ΔE = 0（定態），系統永遠不會改變！」',
+    analogy: {
+      title: '樂團合奏的拍頻：音高差距越大，音量起伏就越快',
+      body: '如果你只吹單一音高的笛子（能量本徵態，ΔE = 0），聲音強度永遠平穩不變（變化時間 τ → ∞）。但如果你同時吹兩個音高差很多的音（ΔE 很大），兩道聲波的干涉拍頻會非常急促，聲音在極短時間內就從最大變到無聲！Mandelstam–Tamm 不等式正是量子態變化的「宇宙速限」。'
+    },
+    simType: 'time-energy',
+    concepts: [
+      {
+        title: 'Mandelstam–Tamm 關係與量子正交時間',
+        formula: 'ΔE · τ_A ≥ ℏ / 2  ，  其中 τ_A = ΔA / |d⟨A⟩/dt| ；  正交時間 τ_⊥ ≥ πℏ / (2 ΔE)',
+        breakdown: [
+          ['ΔE', '系統哈密頓量的能量標準差 √(⟨H²⟩ − ⟨H⟩²)，衡量態所跨越的能量寬度。'],
+          ['τ_A', '可觀測量 A 的期望值改變一個標準差 ΔA 所需的特徵時間。'],
+          ['τ_⊥（量子速度極限）', '系統從初始態 |ψ(0)⟩ 演化到與自己完全正交（⟨ψ(0)|ψ(τ_⊥)⟩ = 0，完全可區分的新狀態）所需的最短時間！'],
+          ['不穩定粒子壽命', '衰變壽命 τ 越短的共振粒子，其能譜寬度 Γ ≈ ℏ/τ 就越寬！']
+        ],
+        detail: '推導核心只需兩步：把海森堡運動方程式 d⟨A⟩/dt = (i/ℏ)⟨[H, A]⟩ 代入一般化羅伯森不確定原理 ΔH·ΔA ≥ ½|⟨[H, A]⟩|，立刻得到 ΔE·(ΔA/|d⟨A⟩/dt|) ≥ ℏ/2！',
+        pitfall: '切勿把 Δt 誤解成「手錶的誤差」！時間 t 在標準量子力學裡只是外部參數，Δt 指的是系統內部狀態顯著演化的特徵時間尺度。'
+      }
+    ],
+    quiz: [
+      {
+        q: '一個處於精確能量本徵態（ΔE = 0）的量子系統，其任何不顯含時間的可觀測量期望值需要多久才會發生顯著變化？',
+        options: ['瞬間改變（τ = 0）', '永遠不會改變（τ → ∞）', '剛好在 τ = ℏ/2 秒後改變', '取決於系統質量'],
+        ans: 1,
+        explain: '當 ΔE = 0 時，系統為定態 |Eₙ⟩，僅多出全域相位 e^{−iEₙt/ℏ}，所有期望值恆不變，特徵演化時間 τ → ∞。'
+      }
+    ]
+  },
+
+  /* ===================== 18 LADDER OPERATORS ===================== */
+  {
+    id: 'ladder-operators',
+    section: 'lessons',
+    glyph: 'a†',
+    theme: '',
+    title: '升降算符',
+    enTitle: 'Ladder Operators',
+    subtitle: '不必硬解微分方程式，用代數階梯一階一階爬上量子諧振子的所有能階！',
+    keywords: 'harmonic oscillator raising lowering creation annihilation number states 升降算符 產生算符 消滅算符 諧振子 零點能 數態',
+    oneLiner: '與其苦解二階微分方程，狄拉克發明的升降算符 a† 和 a 讓我們像爬樓梯一樣，每次精準加上或減去一顆能量量子 ℏω！',
+    analogy: {
+      title: '量子能量電梯：按「↑」加一顆光子，按「↓」減一顆，地下室禁止再往下',
+      body: '量子諧振子是一棟等間距的能量大樓，每層樓高度都剛好是 ℏω。產生算符 a† 讓你往上一層（|n⟩ → |n+1⟩），消滅算符 a 讓你往下一層（|n⟩ → |n−1⟩）。當你降到一樓基態 |0⟩ 時，再按「↓」就會撞到地板得到零向量 a|0⟩ = 0——這保證能量不會無底洞般掉到負無窮，也留下了不可消除的「零點能」½ℏω！'
+    },
+    simType: 'ladder',
+    concepts: [
+      {
+        title: '升降算符的定義、對易關係與能譜',
+        formula: 'H = ℏω(a†a + ½) ，  [a, a†] = 1 ，  E_n = (n + ½)ℏω  (n = 0, 1, 2, …)',
+        breakdown: [
+          ['a†|n⟩ = √(n+1) |n+1⟩', '升算符（產生算符）：把能階提升一階，能量增加 +ℏω，係數為 √(n+1)。'],
+          ['a|n⟩ = √n |n−1⟩', '降算符（消滅算符）：把能階降低一階，能量減少 −ℏω；特別地，a|0⟩ = 0 決定基態波函數為高斯函數！'],
+          ['N = a†a（數算符）', '滿足 N|n⟩ = n|n⟩，直接讀出系統目前有幾顆激發量子（聲子或光子）。'],
+          ['零點能 E₀ = ½ℏω', '即使 n = 0，系統能量也不為零！否則粒子靜止在原點會同時讓 Δx = 0 與 Δp = 0，違反海森堡不確定原理。']
+        ],
+        detail: '位置與動量算符可直接反解成 x = √(ℏ/2mω)(a + a†) 與 p = i√(mℏω/2)(a† − a)，算任何 ⟨x²⟩、⟨p²⟩ 或微擾矩陣元都快得驚人！'
+      }
+    ],
+    quiz: [
+      {
+        q: '將產生算符 a† 作用在諧振子第 n = 3 的本徵態 |3⟩ 上，會得到什麼結果？',
+        options: ['3|4⟩', '2|4⟩（即 √4 |4⟩）', '√3 |2⟩', '4|4⟩'],
+        ans: 1,
+        explain: '由公式 a†|n⟩ = √(n+1)|n+1⟩，代入 n = 3 得 √(3+1)|4⟩ = 2|4⟩。'
+      }
+    ]
+  },
+
+  /* ===================== 19 COHERENT-STATE WAVE PACKETS ===================== */
+  {
+    id: 'coherent-state-wave-packet',
+    section: 'lessons',
+    glyph: 'ψ(x)',
+    theme: 'blue',
+    title: '同調態波包',
+    enTitle: 'Coherent-State Wave Packets',
+    subtitle: '親眼觀察一個位移後的高斯波包如何在諧振子位能井中來回振盪，同時始終維持最小不確定度！',
+    keywords: 'Gaussian uncertainty displaced harmonic oscillator classical motion 同調態 波包 高斯 最小不確定度 簡諧運動',
+    oneLiner: '把諧振子的基態高斯波包往旁邊拉開再放手，它竟然不會像自由粒子那樣散開，而是保持完美形狀像古典彈簧球一樣左右擺盪！',
+    analogy: {
+      title: '完美編隊的舞群：一起左右移動，隊形寬度卻絲毫不散',
+      body: '單一能階 |n⟩ 其實是靜止不動的駐波，完全不像古典彈簧。但當你把無限多個能階以「帕松分佈」的特殊比例疊加起來（就是同調態 |α⟩），因為諧振子的能階間距完全相等（都是 ℏω），所有成分波的相位步調始終完美同步，讓波包中心 ⟨x(t)⟩ = x₀ cos(ωt) 做標準簡諧運動，而波包寬度 Δx 永遠鎖死在最小不確定極限！'
+    },
+    simType: 'coherent-wavepacket',
+    concepts: [
+      {
+        title: '位移高斯波包的時間演化與最小不確定度',
+        formula: '|ψ(x, t)|² = (1 / √(2π σ²)) exp( −(x − x₀ cos ωt)² / (2σ²) ) ，  Δx Δp = ℏ/2',
+        breakdown: [
+          ['波包中心 ⟨x(t)⟩ = x₀ cos(ωt)', '完全遵循古典牛頓力學的簡諧運動軌跡！'],
+          ['波包寬度 σ = √(ℏ / 2mω)', '與基態完全相同，且隨時間「完全不擴散、不呼吸」（非壓縮同調態）。'],
+          ['為何是最像古典的量子態？', '它同時滿足：(1) 期望值走古典軌跡，(2) 量子漲落 Δx Δp = ℏ/2 達到海森堡允許的最小下限。']
+        ],
+        detail: '雷射光場的量子態就是電磁場振盪模的同調態！這就是為什麼高度相干的雷射光在巨觀上表現得如此接近古典正弦電磁波。'
+      }
+    ],
+    quiz: [
+      {
+        q: '一個同調態高斯波包在量子諧振子位能井中振盪時，它的位置不確定度 Δx 會如何隨時間變化？',
+        options: ['隨時間不斷變寬擴散', '在波谷變窄、在波峰變寬', '始終維持常數，且 Δx Δp 恆等於 ℏ/2', '逐漸收縮成一個點（Δx → 0）'],
+        ans: 2,
+        explain: '同調態在諧振子演化下仍保持為同調態，因此波包寬度與動量寬度皆維持不變，恆達到最小不確定度 Δx Δp = ℏ/2。'
+      }
+    ]
+  },
+
+  /* ===================== 20 COHERENT STATES IN PHASE SPACE ===================== */
+  {
+    id: 'coherent-states-phase-space',
+    section: 'lessons',
+    glyph: 'x,p',
+    theme: 'purple',
+    title: '相空間中的同調態',
+    enTitle: 'Coherent States in Phase Space',
+    subtitle: '位移一個波包、比較諧振子公轉與自由粒子剪切演化，並觀察其福克能階分佈。',
+    keywords: 'Gaussian displacement harmonic oscillator free evolution quadratures annihilation operator Fock number state 相空間 同調態 位移算符 正交分量 帕松分佈 福克態',
+    oneLiner: '在無因次相空間 (X, P) 裡，同調態就是一顆中心在複數 α = (X + iP)/√2 的「最小不確定光球」，在諧振子下剛性公轉，在自由空間下則被拉扯變形！',
+    analogy: {
+      title: '黑膠唱片上的圓點 vs. 流動河川裡的墨滴',
+      body: '在諧振子哈密頓量下，整個相空間就像一張等速旋轉的黑膠唱片：你在唱片上點一個圓點（同調態），它只是繞著圓心公轉，圓形絲毫不變！但若把彈簧剪斷變成「自由粒子」，動量大的部分跑得快、動量小的部分跑得慢，圓點立刻會像河裡的墨滴一樣被斜向拉長成細橢圓（波包擴散），但它的面積始終守恆！'
+    },
+    simType: 'coherent-phasespace',
+    concepts: [
+      {
+        title: '同調態的三種等價定義與帕松光子分佈',
+        formula: 'a|α⟩ = α|α⟩  ⇔  |α⟩ = D(α)|0⟩ = e^{−|α|²/2} ∑_{n=0}^∞ (αⁿ / √n!) |n⟩',
+        breakdown: [
+          ['消滅算符本徵態 a|α⟩ = α|α⟩', '因為 a 不是厄米算符，其本徵值 α 可以是任意複數，實部對應位置 X、虛部對應動量 P！'],
+          ['位移算符 D(α) = exp(α a† − α* a)', '直接把真空態 |0⟩ 的光球從原點平移到相空間座標 α。'],
+          ['福克態機率 P(n) = e^{−|α|²} |α|^{2n} / n!', '量測同調態有幾顆量子時，結果服從「帕松分佈」：平均量子數 ⟨n⟩ = |α|²，標準差 Δn = |α| = √⟨n⟩！']
+        ],
+        detail: '當 |α| 非常大（例如強雷射光），相對漲落 Δn / ⟨n⟩ = 1/|α| 趨近於 0，這說明了為什麼大振幅同調態看起來幾乎完全像沒有漲落的古典波。'
+      }
+    ],
+    quiz: [
+      {
+        q: '若一個同調態 |α⟩ 的複數振幅滿足 |α| = 3，則在福克能階基底下測量其平均光子數 ⟨n⟩ 與標準差 Δn 分別為多少？',
+        options: ['⟨n⟩ = 3，Δn = 3', '⟨n⟩ = 9，Δn = 3', '⟨n⟩ = 9，Δn = 9', '⟨n⟩ = 3，Δn = √3'],
+        ans: 1,
+        explain: '同調態的光子數分佈為帕松分佈：⟨n⟩ = |α|² = 3² = 9，標準差 Δn = √⟨n⟩ = |α| = 3。'
+      }
+    ]
+  },
+
+  /* ===================== 21 ADVANCED: CLASSICAL TO QUANTUM PHASE SPACE ===================== */
+  {
+    id: 'classical-to-quantum-phase-space',
+    section: 'advanced',
+    glyph: 'q,p',
+    theme: 'purple',
+    title: '從古典相空間到量子相空間',
+    enTitle: 'From Classical to Quantum Phase Space',
+    subtitle: '深入探索韋爾量子化、維格納函數、莫亞爾括號，以及量子演化究竟保留了什麼。',
+    keywords: 'classical quantum phase space quantization Weyl Moyal Wigner Poisson Liouville Groenewold van Hove entropy covariance Hamiltonian symplectic 維格納函數 莫亞爾括號 韋爾量子化 帕松括號 劉維爾 辛幾何',
+    oneLiner: '量子力學也能完全寫在 (q, p) 相空間裡！代價是機率分佈變成了允許出現「負值」的維格納準機率函數，而負值區域正是非古典量子干涉的指紋。',
+    analogy: {
+      title: '古典相空間是「純白光照片」，量子相空間是「有正負波峰的立體全像片」',
+      body: '在古典統計力學裡，相空間機率密度 ρ(q,p) 永遠大於等於零，像不可壓縮流體一樣按劉維爾定理平滑流動。到了量子相空間，維格納函數 W(q,p) 雖然對 p 積分會得到正確位置機率 |ψ(q)|²、對 q 積分會得到正確動量機率 |φ(p)|²，但因為測不準原理禁止你同時精準釘死 q 和 p，W(q,p) 在局域點上竟然可以是「負的」——只要看到藍色負值區（例如福克態 |1⟩ 或薛丁格貓態），你就抓到了純粹的量子干涉證據！'
+    },
+    simType: 'wigner-phasespace',
+    concepts: [
+      {
+        title: '1. 維格納函數 W(q, p) 與邊際機率',
+        formula: 'W(q, p) = (1 / 2πℏ) ∫ ψ*(q + y/2) ψ(q − y/2) e^{i p y / ℏ} dy',
+        breakdown: [
+          ['邊際分佈正確', '∫ W(q,p) dp = |ψ(q)|² 且 ∫ W(q,p) dq = |φ(p)|²，總積分 ∬ W dq dp = 1。'],
+          ['赫德森定理 (Hudson\'s Theorem)', '對純態而言，唯獨「高斯態」（真空態、同調態、壓縮態）的維格納函數處處非負；所有其他純態（如 |1⟩、貓態）必定出現負值！'],
+          ['純度與重疊', 'Tr(ρ₁ ρ₂) = 2πℏ ∬ W₁(q,p) W₂(q,p) dq dp，這也說明兩正交態的 W 乘積積分必須為 0，故必然存在正負抵銷！']
+        ],
+        detail: '維格納函數的「負體積」在現代量子計算中被視為關鍵資源：只靠高斯態（非負 W）就能被古典電腦有效模擬，要實現量子優勢往往需要負維格納函數（非高斯態）！'
+      },
+      {
+        title: '2. 韋爾量子化、莫亞爾括號與 Groenewold–van Hove 定理',
+        formula: '∂W/∂t = {{H, W}}_Moyal = {H, W}_Poisson + O(ℏ²) ；  [q̂, p̂] = iℏ',
+        breakdown: [
+          ['韋爾對稱化 (Weyl Quantization)', '將古典函數轉成對稱排序的量子算符（如 qp → ½(q̂p̂ + p̂q̂)），是相空間與算符之間最自然的雙向橋樑。'],
+          ['莫亞爾括號 (Moyal Bracket)', '當哈密頓量最多是 q, p 的二次式（自由粒子、諧振子）時，O(ℏ²) 修正項完全消失，W(q,p) 竟然完全照古典劉維爾方程式做辛幾何流動！'],
+          ['Groenewold–van Hove 禁行定理', '不存在任何「完美」的量子化對應，能把所有古典多項式的帕松括號都精確映成量子對易子（從三次以上多項式就會破局）。'],
+          ['量子演化保留什麼？', '么正演化保持純度 Tr(ρ²)、馮紐曼熵 S = −Tr(ρ ln ρ) 與辛共變異數結構（海森堡不確定橢圓面積下界）。']
+        ],
+        detail: '把莫亞爾括號取 ℏ → 0 極限，高階項全數消失，立刻平滑退化回古典帕松括號 {H, W}——這是古典力學從量子力學浮現的最優雅數學視角之一。'
+      }
+    ],
+    quiz: [
+      {
+        q: '為什麼兩個正交純態（例如諧振子的 |0⟩ 與 |1⟩）的維格納函數不可能「全部都處處嚴格大於零」？',
+        options: ['因為維格納函數的總積分必須等於零', '因為 |⟨0|1⟩|² = 2πℏ ∬ W₀ W₁ dq dp = 0，而 W₀ 處處為正，故 W₁ 必有負值區域才能抵銷成 0', '因為動量不能是負的', '因為薛丁格方程式不允許正值'],
+        ans: 1,
+        explain: '內積平方公式 2πℏ ∬ W₀ W₁ dq dp = |⟨0|1⟩|² = 0。由於基態 W₀(q,p) 處處大於 0，要讓乘積積分為 0，W₁(q,p) 勢必在某些區域為負！'
+      }
+    ]
+  }
+);
+
+/* =========================================================================
+   STATE & PERSISTENCE (sandbox-safe try/catch)
+   ========================================================================= */
+const STORAGE_KEY = 'qm_zh_tw_done_v1';
+let completedSet = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  if (Array.isArray(saved)) completedSet = new Set(saved);
+} catch (_) {}
+
+function saveProgress() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedSet])); } catch (_) {}
+  updateProgressUI();
+}
+
+let activeFilter = 'all';
+let activeLessonId = null;
+let simAnimId = null;
+
+function stopSimAnim() {
+  if (simAnimId !== null) {
+    cancelAnimationFrame(simAnimId);
+    simAnimId = null;
+  }
+}
+
+/* =========================================================================
+   DOM REFERENCES & HOME RENDERING
+   ========================================================================= */
+const homeView = document.getElementById('home-view');
+const lessonView = document.getElementById('lesson-view');
+const searchInput = document.getElementById('lesson-search');
+const searchStatus = document.getElementById('search-status');
+const progressPill = document.getElementById('progress-pill');
+
+function updateProgressUI() {
+  progressPill.textContent = `已掌握 ${completedSet.size} / ${LESSONS.length}`;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderHomeCards() {
+  const grids = {
+    practice: document.getElementById('grid-practice'),
+    lessons: document.getElementById('grid-lessons'),
+    advanced: document.getElementById('grid-advanced')
+  };
+  Object.values(grids).forEach(g => { g.innerHTML = ''; });
+
+  LESSONS.forEach((L, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'card' + (L.theme ? ' ' + L.theme : '');
+    btn.dataset.id = L.id;
+    btn.dataset.section = L.section;
+    btn.dataset.search = (L.title + ' ' + L.enTitle + ' ' + L.subtitle + ' ' + L.keywords).toLowerCase();
+    const done = completedSet.has(L.id);
+    btn.innerHTML = `
+      ${done ? '<span class="done-badge">✓ 已掌握</span>' : ''}
+      <span class="glyph" aria-hidden="true">${L.glyph}</span>
+      <h3>${escapeHtml(L.title)}</h3>
+      <p>${escapeHtml(L.subtitle)}</p>
+      <span class="open">${L.section === 'practice' ? '開始練習' : '探索這堂課'}</span>
+    `;
+    btn.addEventListener('click', () => openLesson(L.id));
+    grids[L.section].appendChild(btn);
+  });
+  applyFilters();
+  updateProgressUI();
+}
+
+function applyFilters() {
+  const q = searchInput.value.trim().toLowerCase();
+  const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+  let matches = 0;
+  document.querySelectorAll('#home-view .card').forEach(card => {
+    const secOk = activeFilter === 'all' || card.dataset.section === activeFilter;
+    const textOk = !terms.length || terms.every(t => card.dataset.search.includes(t));
+    const show = secOk && textOk;
+    card.hidden = !show;
+    if (show) matches++;
+  });
+  ['practice', 'lessons', 'advanced'].forEach(secId => {
+    const sec = document.getElementById(secId);
+    sec.hidden = !sec.querySelector('.card:not([hidden])');
+  });
+  if (!terms.length && activeFilter === 'all') {
+    searchStatus.textContent = '';
+  } else if (matches === 0) {
+    searchStatus.textContent = '找不到符合條件的課程，試試其他中英文關鍵字！';
+  } else {
+    searchStatus.textContent = `找到 ${matches} 個符合的單元`;
+  }
+}
+
+/* =========================================================================
+   NAVIGATION & LESSON VIEW
+   ========================================================================= */
+function showHome(scrollToId) {
+  stopSimAnim();
+  activeLessonId = null;
+  lessonView.hidden = true;
+  homeView.hidden = false;
+  renderHomeCards();
+  if (location.hash.startsWith('#lesson/')) {
+    try { history.replaceState(null, '', '#'); } catch (_) {}
+  }
+  if (scrollToId) {
+    const target = document.getElementById(scrollToId);
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function openLesson(id) {
+  const idx = LESSONS.findIndex(x => x.id === id);
+  if (idx < 0) return;
+  stopSimAnim();
+  activeLessonId = id;
+  const L = LESSONS[idx];
+  const prevL = idx > 0 ? LESSONS[idx - 1] : null;
+  const nextL = idx < LESSONS.length - 1 ? LESSONS[idx + 1] : null;
+  const catLabel = L.section === 'practice' ? '實作練習室' : (L.section === 'advanced' ? '進階專題' : '核心觀念課程');
+  const isDone = completedSet.has(L.id);
+
+  homeView.hidden = true;
+  lessonView.hidden = false;
+
+  const conceptsHtml = L.concepts.map(c => `
+    <div class="concept-item">
+      <h3>${escapeHtml(c.title)}</h3>
+      <div class="formula-box">${escapeHtml(c.formula)}</div>
+      <ul class="breakdown">
+        ${c.breakdown.map(([sym, desc]) => `<li><span class="sym">${escapeHtml(sym)}</span><span>${escapeHtml(desc)}</span></li>`).join('')}
+      </ul>
+      <p class="concept-detail">${escapeHtml(c.detail)}</p>
+      ${c.pitfall ? `<div class="pitfall"><strong>⚠️ 考試與觀念提醒：</strong>${escapeHtml(c.pitfall)}</div>` : ''}
+    </div>
+  `).join('');
+
+  const tableHtml = L.keyTable ? `
+    <div class="panel">
+      <h2>📊 重點觀念速查表</h2>
+      <div class="table-wrap">
+        <table class="qm-table">
+          <thead><tr>${L.keyTable.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+          <tbody>
+            ${L.keyTable.rows.map(r => `<tr>${r.map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  ` : '';
+
+  const quizHtml = L.quiz.map((q, qi) => `
+    <div class="quiz-card" data-qi="${qi}">
+      <div class="quiz-q">Q${qi + 1}. ${escapeHtml(q.q)}</div>
+      <div class="quiz-opts">
+        ${q.options.map((opt, oi) => `<button type="button" class="quiz-opt" data-qi="${qi}" data-oi="${oi}">${String.fromCharCode(65+oi)}. ${escapeHtml(opt)}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="qfb-${qi}"></div>
+    </div>
+  `).join('');
+
+  lessonView.innerHTML = `
+    <div class="lesson-topbar">
+      <button type="button" class="back-btn" id="btn-back-home">← 返回全部 21 個單元</button>
+      <button type="button" class="mark-done-btn ${isDone ? 'is-done' : ''}" id="btn-toggle-done">
+        ${isDone ? '✓ 已標記為掌握' : '○ 標記此單元已掌握'}
+      </button>
+    </div>
+
+    <div class="lesson-hero">
+      <div class="lesson-hero-top">
+        <div class="glyph-lg" aria-hidden="true">${L.glyph}</div>
+        <div>
+          <span class="badge-cat">${catLabel} · 第 ${idx + 1} / ${LESSONS.length} 單元</span>
+          <h1>${escapeHtml(L.title)}</h1>
+          <p class="en-title">${escapeHtml(L.enTitle)}</p>
+        </div>
+      </div>
+      <div class="one-liner"><strong>一句話抓核心：</strong>${escapeHtml(L.oneLiner)}</div>
+    </div>
+
+    <div class="lesson-grid">
+      <div class="panel">
+        <h2>💡 白話直覺與生活比喻</h2>
+        <div class="analogy-box">
+          <h3>${escapeHtml(L.analogy.title)}</h3>
+          <p>${escapeHtml(L.analogy.body)}</p>
+        </div>
+      </div>
+
+      <div class="panel sim-panel">
+        <h2>🎛️ 專屬互動實驗室${L.section === 'practice' ? '（實戰題庫）' : '（動手調參數看物理）'}</h2>
+        <div id="sim-root"></div>
+      </div>
+
+      <div class="panel">
+        <h2>📐 核心公式與逐符號白話拆解</h2>
+        <div class="concept-list">${conceptsHtml}</div>
+      </div>
+
+      ${tableHtml}
+
+      <div class="panel">
+        <h2>✅ 觀念隨堂測驗</h2>
+        ${quizHtml}
+      </div>
+    </div>
+
+    <div class="lesson-nav-bottom">
+      ${prevL ? `<button type="button" class="lesson-nav-btn" id="nav-prev"><span>← 上一單元</span><strong>${escapeHtml(prevL.title)}</strong></button>` : '<div></div>'}
+      ${nextL ? `<button type="button" class="lesson-nav-btn" id="nav-next" style="text-align:right"><span>下一單元 →</span><strong>${escapeHtml(nextL.title)}</strong></button>` : ''}
+    </div>
+  `;
+
+  document.getElementById('btn-back-home').addEventListener('click', () => showHome());
+  const doneBtn = document.getElementById('btn-toggle-done');
+  doneBtn.addEventListener('click', () => {
+    if (completedSet.has(L.id)) completedSet.delete(L.id);
+    else completedSet.add(L.id);
+    saveProgress();
+    const nowDone = completedSet.has(L.id);
+    doneBtn.classList.toggle('is-done', nowDone);
+    doneBtn.textContent = nowDone ? '✓ 已標記為掌握' : '○ 標記此單元已掌握';
+  });
+
+  if (prevL) document.getElementById('nav-prev').addEventListener('click', () => openLesson(prevL.id));
+  if (nextL) document.getElementById('nav-next').addEventListener('click', () => openLesson(nextL.id));
+
+  lessonView.querySelectorAll('.quiz-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qi = Number(btn.dataset.qi);
+      const oi = Number(btn.dataset.oi);
+      const q = L.quiz[qi];
+      const card = btn.closest('.quiz-card');
+      card.querySelectorAll('.quiz-opt').forEach((b, k) => {
+        b.classList.remove('correct', 'wrong');
+        if (k === q.ans) b.classList.add('correct');
+        else if (k === oi) b.classList.add('wrong');
+      });
+      const fb = document.getElementById(`qfb-${qi}`);
+      const ok = oi === q.ans;
+      fb.innerHTML = `<strong>${ok ? '🎉 答對了！' : '💡 再看一次觀念：'}</strong> ${escapeHtml(q.explain)}`;
+      fb.classList.add('show');
+    });
+  });
+
+  mountSimulator(L.simType, document.getElementById('sim-root'));
+  try { history.replaceState(null, '', '#lesson/' + L.id); } catch (_) {}
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* =========================================================================
+   INTERACTIVE SIMULATOR ENGINE (ALL 21 BESPOKE LABS)
+   ========================================================================= */
+function setupCanvas(container, w = 520, h = 300) {
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  container.appendChild(c);
+  return c.getContext('2d');
+}
+
+function drawAxes(ctx, w, h, ox, oy, xLabel, yLabel) {
+  ctx.strokeStyle = 'rgba(180,230,225,0.22)';
+  ctx.lineWidth = 1;
+  for (let x = 40; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 12); ctx.lineTo(x, h - 12); ctx.stroke(); }
+  for (let y = 30; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(12, y); ctx.lineTo(w - 12, y); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(210,245,240,0.65)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(16, oy); ctx.lineTo(w - 16, oy); ctx.moveTo(ox, 16); ctx.lineTo(ox, h - 16); ctx.stroke();
+  ctx.fillStyle = '#bfe9e2';
+  ctx.font = '12px sans-serif';
+  if (xLabel) ctx.fillText(xLabel, w - 76, oy - 8);
+  if (yLabel) ctx.fillText(yLabel, ox + 8, 26);
+}
+
+/* Reusable Multi-Question Practice Studio */
+function mountPracticeStudio(root, questions) {
+  let qIdx = 0;
+  let score = 0;
+  const answered = new Set();
+
+  function renderQ() {
+    const item = questions[qIdx];
+    root.innerHTML = `
+      <div class="sim-controls" style="justify-content:space-between">
+        <div><strong>題目 ${qIdx + 1} / ${questions.length}</strong> · 類型：${escapeHtml(item.tag)}</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="color:var(--teal);font-weight:750">目前答對：${score} / ${questions.length}</span>
+          <button type="button" class="sim-btn" id="prac-prev" ${qIdx===0?'disabled':''}>上一題</button>
+          <button type="button" class="sim-btn" id="prac-next" ${qIdx===questions.length-1?'disabled':''}>下一題</button>
+        </div>
+      </div>
+      <div class="quiz-card" style="margin-bottom:0">
+        <div class="quiz-q">${escapeHtml(item.q)}</div>
+        ${item.math ? `<div class="formula-box" style="margin-bottom:14px">${escapeHtml(item.math)}</div>` : ''}
+        <div class="quiz-opts">
+          ${item.options.map((o, i) => `<button type="button" class="quiz-opt" data-oi="${i}">${String.fromCharCode(65+i)}. ${escapeHtml(o)}</button>`).join('')}
+        </div>
+        <div style="margin-top:12px">
+          <button type="button" class="sim-btn" id="prac-hint-btn">💡 顯示解題提示</button>
+        </div>
+        <div class="hint-box" id="prac-hint">${escapeHtml(item.hint)}</div>
+        <div class="quiz-feedback" id="prac-fb"></div>
+      </div>
+    `;
+    document.getElementById('prac-prev').addEventListener('click', () => { if (qIdx > 0) { qIdx--; renderQ(); } });
+    document.getElementById('prac-next').addEventListener('click', () => { if (qIdx < questions.length - 1) { qIdx++; renderQ(); } });
+    document.getElementById('prac-hint-btn').addEventListener('click', () => {
+      document.getElementById('prac-hint').classList.toggle('show');
+    });
+    root.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const oi = Number(btn.dataset.oi);
+        root.querySelectorAll('.quiz-opt').forEach((b, k) => {
+          b.classList.remove('correct', 'wrong');
+          if (k === item.ans) b.classList.add('correct');
+          else if (k === oi) b.classList.add('wrong');
+        });
+        if (oi === item.ans && !answered.has(qIdx)) {
+          score++;
+          answered.add(qIdx);
+        }
+        const fb = document.getElementById('prac-fb');
+        fb.innerHTML = `<strong>${oi===item.ans?'🎉 正確！':'💡 詳細解答：'}</strong> ${escapeHtml(item.explain)}`;
+        fb.classList.add('show');
+      });
+    });
+  }
+  renderQ();
+}
+
+function mountSimulator(type, root) {
+  root.innerHTML = '';
+
+  /* 01: Practice Studio - QM Maths */
+  if (type === 'practice-maths') {
+    mountPracticeStudio(root, [
+      {
+        tag: 'Bra–Ket 正規化',
+        q: '給定未正規化的態向量 |φ⟩ = 3|0⟩ + 4i|1⟩，請問正規化常數 N 應該是多少？',
+        math: '⟨φ|φ⟩ = |3|² + |4i|² = ?',
+        options: ['N = 1/5', 'N = 1/√7', 'N = 1/25', 'N = 1/√(−7)'],
+        ans: 0,
+        hint: '取模平方時必須用複數共軛相乘：|4i|² = (−4i)(4i) = +16。',
+        explain: '⟨φ|φ⟩ = 3² + 4² = 9 + 16 = 25，開根號得長度 5，因此正規化常數 N = 1/5。'
+      },
+      {
+        tag: '內積與正交性',
+        q: '計算 ⟨ψ|φ⟩，其中 |ψ⟩ = (|0⟩ + i|1⟩)/√2，|φ⟩ = (|0⟩ − i|1⟩)/√2。',
+        math: '⟨ψ| = (⟨0| − i⟨1|)/√2',
+        options: ['1', '0', '−1', 'i'],
+        ans: 1,
+        hint: '先把 |ψ⟩ 轉成左矢 ⟨ψ|（記得 +i 要變成 −i！），再對應基底相乘相加。',
+        explain: '⟨ψ|φ⟩ = ½(1·1 + (−i)(−i)) = ½(1 − 1) = 0！所以這兩個態彼此完全正交。'
+      },
+      {
+        tag: '對易子計算',
+        q: '已知包立矩陣 σ_x σ_y = i σ_z 且 σ_y σ_x = −i σ_z，請問對易子 [σ_x, σ_y] 等於多少？',
+        math: '[σ_x, σ_y] = σ_x σ_y − σ_y σ_x',
+        options: ['0', 'i σ_z', '2i σ_z', '−2i σ_z'],
+        ans: 2,
+        hint: '注意中間是減號，負負得正！',
+        explain: '[σ_x, σ_y] = iσ_z − (−iσ_z) = 2iσ_z。這代表自旋的 x 與 y 分量無法同時精確確定。'
+      },
+      {
+        tag: '跡數性質',
+        q: '計算外積算符 |ψ⟩⟨φ| 的跡數 Tr(|ψ⟩⟨φ|) 等於什麼？',
+        math: 'Tr(|ψ⟩⟨φ|) = ∑ᵢ ⟨i|ψ⟩⟨φ|i⟩',
+        options: ['⟨φ|ψ⟩（內積）', '⟨ψ|φ⟩', '1', '0'],
+        ans: 0,
+        hint: '利用純量可以交換順序：⟨i|ψ⟩⟨φ|i⟩ = ⟨φ|i⟩⟨i|ψ⟩，再使用完備性 ∑|i⟩⟨i| = I。',
+        explain: 'Tr(|ψ⟩⟨φ|) = ∑⟨φ|i⟩⟨i|ψ⟩ = ⟨φ|(∑|i⟩⟨i|)|ψ⟩ = ⟨φ|ψ⟩！這個恆等式在密度矩陣裡超常用。'
+      },
+      {
+        tag: '伴隨算符',
+        q: '若算符 A、B 皆為厄米算符（A† = A, B† = B），請問乘積 (i [A, B])† 等於什麼？',
+        math: '(i(AB − BA))† = (−i)(B†A† − A†B†)',
+        options: ['−i[A, B]', '+i[A, B]（代表 i[A, B] 本身是厄米算符！）', '0', '[A, B]'],
+        ans: 1,
+        hint: '複數 i 取共軛變 −i，而 (AB − BA)† = BA − AB = −[A, B]，兩個負號相乘得正！',
+        explain: '(i[A,B])† = (−i)(−[A,B]) = +i[A,B]。這解釋了為什麼海森堡方程式與不確定原理裡總是帶著因子 i！'
+      }
+    ]);
+    return;
+  }
+
+  /* 02: Practice Studio - Expectation Values */
+  if (type === 'practice-expectation') {
+    mountPracticeStudio(root, [
+      {
+        tag: '矩陣期望值',
+        q: '給定態 |ψ⟩ = [√(3/4), 1/2]ᵀ 與算符 σ_z = [[1,0],[0,−1]]，求期望值 ⟨σ_z⟩。',
+        math: '⟨σ_z⟩ = P(0)(+1) + P(1)(−1)',
+        options: ['+0.5', '+0.75', '0', '−0.5'],
+        ans: 0,
+        hint: 'P(0) = (√(3/4))² = 0.75，P(1) = (1/2)² = 0.25。',
+        explain: '⟨σ_z⟩ = 0.75×(+1) + 0.25×(−1) = 0.75 − 0.25 = +0.5。'
+      },
+      {
+        tag: '標準差 ΔA',
+        q: '承上題（|ψ⟩ = [√(3/4), 1/2]ᵀ，⟨σ_z⟩ = 0.5），已知 σ_z² = I，求不確定度 Δσ_z。',
+        math: 'Δσ_z = √(⟨σ_z²⟩ − ⟨σ_z⟩²)',
+        options: ['0.5', '√(3/4) ≈ 0.866', '1', '0.25'],
+        ans: 1,
+        hint: '因為 σ_z² = I，所以對任何正規化態都有 ⟨σ_z²⟩ = 1。',
+        explain: 'Δσ_z = √(1 − 0.5²) = √(0.75) = √3/2 ≈ 0.866。'
+      },
+      {
+        tag: '波恩法則機率',
+        q: '一個三能階系統處於 |ψ⟩ = (1/√6)|E₁⟩ + (i/√3)|E₂⟩ + (1/√2)|E₃⟩，量測能量得到 E₂ 的機率為何？',
+        math: 'P(E₂) = |⟨E₂|ψ⟩|²',
+        options: ['1/6', '1/3', '1/2', '−1/3'],
+        ans: 1,
+        hint: '把 |E₂⟩ 前面的係數 i/√3 取絕對值平方。',
+        explain: '|i/√3|² = |i|² / 3 = 1/3（約 33.3%）。順便驗算總機率：1/6 + 1/3 + 1/2 = 1！'
+      },
+      {
+        tag: '本徵態檢驗',
+        q: '當系統處於 |+⟩ = [1/√2, 1/√2]ᵀ 時，測量 σ_x = [[0,1],[1,0]] 的期望值 ⟨σ_x⟩ 與標準差 Δσ_x 各為何？',
+        math: 'σ_x |+⟩ = +1 |+⟩',
+        options: ['⟨σ_x⟩ = 0, Δσ_x = 1', '⟨σ_x⟩ = 1, Δσ_x = 0', '⟨σ_x⟩ = 1, Δσ_x = 1', '⟨σ_x⟩ = 0.5, Δσ_x = 0.5'],
+        ans: 1,
+        hint: '|+⟩ 本身就是 σ_x 對應本徵值 +1 的本徵態！',
+        explain: '只要態是該算符的本徵態，每次測量都 100% 得到同一本徵值 +1，因此平均為 1、零漲落 Δσ_x = 0。'
+      }
+    ]);
+    return;
+  }
+
+  /* 03: Projectors */
+  if (type === 'projectors') {
+    root.innerHTML = `
+      <div class="sim-controls">
+        <div class="ctrl-group"><label>量子態角度 θ <span id="v-p-th">35°</span></label><input type="range" id="s-p-th" min="0" max="180" value="35"></div>
+        <div class="ctrl-group"><label>投影軸角度 φ <span id="v-p-ph">0°</span></label><input type="range" id="s-p-ph" min="0" max="180" value="0"></div>
+      </div>
+      <div class="sim-stage">
+        <div class="canvas-box" id="c-box"></div>
+        <div class="readout-box" id="r-box"></div>
+      </div>
+    `;
+    const ctx = setupCanvas(document.getElementById('c-box'), 480, 290);
+    const rBox = document.getElementById('r-box');
+    const sTh = document.getElementById('s-p-th');
+    const sPh = document.getElementById('s-p-ph');
+    function draw() {
+      const th = Number(sTh.value) * Math.PI / 180;
+      const ph = Number(sPh.value) * Math.PI / 180;
+      document.getElementById('v-p-th').textContent = sTh.value + '°';
+      document.getElementById('v-p-ph').textContent = sPh.value + '°';
+      const w = 480, h = 290, ox = 240, oy = 165, R = 105;
+      ctx.clearRect(0, 0, w, h);
+      drawAxes(ctx, w, h, ox, oy, '|0⟩', '|1⟩');
+      // Unit circle
+      ctx.strokeStyle = 'rgba(169,234,212,0.28)'; ctx.setLineDash([4,4]);
+      ctx.beginPath(); ctx.arc(ox, oy, R, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+      // Projection axis u
+      const ux = Math.cos(ph), uy = Math.sin(ph);
+      ctx.strokeStyle = '#6ec3f5'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(ox - ux*125, oy + uy*125); ctx.lineTo(ox + ux*125, oy - uy*125); ctx.stroke();
+      // State vector psi
+      const px = Math.cos(th), py = Math.sin(th);
+      const dot = px*ux + py*uy;
+      const projX = dot*ux, projY = dot*uy;
+      // Dashed drop line
+      ctx.strokeStyle = 'rgba(255,207,129,0.75)'; ctx.setLineDash([4,4]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(ox + px*R, oy - py*R); ctx.lineTo(ox + projX*R, oy - projY*R); ctx.stroke(); ctx.setLineDash([]);
+      // Projected vector P|psi>
+      ctx.strokeStyle = '#ffcf81'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + projX*R, oy - projY*R); ctx.stroke();
+      // State vector |psi>
+      ctx.strokeStyle = '#a9ead4'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + px*R, oy - py*R); ctx.stroke();
+      ctx.fillStyle = '#a9ead4'; ctx.beginPath(); ctx.arc(ox + px*R, oy - py*R, 5, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#ffcf81'; ctx.beginPath(); ctx.arc(ox + projX*R, oy - projY*R, 5, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#e7faf5'; ctx.font = '13px sans-serif';
+      ctx.fillText('|ψ⟩', ox + px*R + 8, oy - py*R - 6);
+      ctx.fillStyle = '#ffcf81';
+      ctx.fillText('P|ψ⟩', ox + projX*R + 8, oy - projY*R + 16);
+
+      const prob = dot * dot;
+      rBox.innerHTML = `
+        <div class="readout-metric"><span>夾角 Δ = θ − φ</span><strong>${(Number(sTh.value)-Number(sPh.value))}°</strong></div>
+        <div class="readout-metric"><span>振幅 ⟨u|ψ⟩ = cos Δ</span><strong>${dot.toFixed(3)}</strong></div>
+        <div class="readout-metric"><span>測量機率 P = |⟨u|ψ⟩|²</span><strong>${(prob*100).toFixed(1)}%</strong></div>
+        <div class="readout-metric"><span>投影後長度 ‖P|ψ⟩‖</span><strong>${Math.abs(dot).toFixed(3)}</strong></div>
+        <p style="margin:10px 0 0;font-size:.85rem;color:var(--muted)">若再套用一次相同投影 P(P|ψ⟩)，橘色向量完全不會再縮短，這就是 <strong>P² = P</strong>！</p>
+      `;
+    }
+    sTh.addEventListener('input', draw);
+    sPh.addEventListener('input', draw);
+    draw();
+    return;
+  }
+
+  /* 04: Five Postulates Explorer */
+  if (type === 'postulates') {
+    const items = [
+      { n: '公設一：量子態', f: '|ψ⟩ = α|0⟩ + β|1⟩ ， |α|² + |β|² = 1', desc: '孤立系統的完整狀態由希爾伯特空間中的單位向量表示。將向量乘上任意全域相位 e^{iθ} 不會改變任何物理測量結果。', ex: '範例：|+⟩ = (|0⟩ + |1⟩)/√2 與 −|+⟩ 代表完全同一個物理態，但 |−⟩ = (|0⟩ − |1⟩)/√2 因為「相對相位」不同，是完全正交的新態！' },
+      { n: '公設二：可觀測量', f: 'A = A†  ⇒  本徵值 aₙ ∈ ℝ', desc: '任何實驗能測量的物理量（位置、動量、能量、自旋）都對應一個厄米算符，保證實驗儀器讀數必為實數。', ex: '範例：包立矩陣 σ_z 的本徵值為 +1 與 −1；但升降算符 a ≠ a† 不是厄米算符，無法直接當作可觀測量。' },
+      { n: '公設三：測量與波恩法則', f: 'P(aₙ) = |⟨aₙ|ψ⟩|² ， |ψ⟩ → Pₙ|ψ⟩/√P(aₙ)', desc: '測量會隨機跳出其中一個本徵值，機率等於振幅平方，且系統隨即更新到該結果對應的子空間。', ex: '範例：若 |ψ⟩ = 0.6|0⟩ + 0.8|1⟩，測得 0 的機率是 36%、測得 1 是 64%；若測得 1，系統立刻變成 |1⟩。' },
+      { n: '公設四：么正時間演化', f: '|ψ(t)⟩ = e^{−iHt/ℏ}|ψ(0)⟩ ， U†U = I', desc: '不被測量時，系統由哈密頓量 H 驅動做連續、可逆的么正旋轉，總機率永遠守恆等於 1。', ex: '範例：磁場中的自旋會以拉莫爾頻率持續進動，只要沒測量就不會發生隨機塌縮。' },
+      { n: '公設五：複合系統與糾纏', f: 'ℋ_{AB} = ℋ_A ⊗ ℋ_B', desc: '兩個系統合體後，基底是兩邊基底的所有組合；無法拆成 |ψ_A⟩⊗|ψ_B⟩ 的態就是量子糾纏態！', ex: '範例：貝爾態 |Φ⁺⟩ = (|00⟩ + |11⟩)/√2 無法寫成單粒子乘積，測出 A 是 0 的瞬間，B 必定也是 0。' }
+    ];
+    let cur = 0;
+    root.innerHTML = `<div class="sim-controls"><div class="sim-btn-row" id="post-btns"></div></div><div class="readout-box" id="post-body"></div>`;
+    const btns = document.getElementById('post-btns');
+    const body = document.getElementById('post-body');
+    function render() {
+      btns.innerHTML = items.map((it, i) => `<button type="button" class="sim-btn ${i===cur?'active':''}" data-i="${i}">${it.n}</button>`).join('');
+      btns.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { cur = Number(b.dataset.i); render(); }));
+      const it = items[cur];
+      body.innerHTML = `
+        <h3 style="margin:0 0 8px;color:var(--navy)">${it.n}</h3>
+        <div class="formula-box">${it.f}</div>
+        <p style="margin:8px 0">${it.desc}</p>
+        <div style="padding:10px 14px;border-radius:10px;background:#eef7f5;color:#154844;font-size:.9rem"><strong>具體例子：</strong>${it.ex}</div>
+      `;
+    }
+    render();
+    return;
+  }
+
+  /* 05: Operator Matrix Representation */
+  if (type === 'matrix-rep') {
+    const ops = {
+      sx: { name: 'σ_x（位元翻轉）', m: [['0','1'],['1','0']], dag: [['0','1'],['1','0']], herm: true, cols: ['σ_x|0⟩ = 0|0⟩ + 1|1⟩', 'σ_x|1⟩ = 1|0⟩ + 0|1⟩'] },
+      sy: { name: 'σ_y（含虛數翻轉）', m: [['0','−i'],['i','0']], dag: [['0','−i'],['i','0']], herm: true, cols: ['σ_y|0⟩ = 0|0⟩ + i|1⟩', 'σ_y|1⟩ = −i|0⟩ + 0|1⟩'] },
+      sz: { name: 'σ_z（相位翻轉）', m: [['1','0'],['0','−1']], dag: [['1','0'],['0','−1']], herm: true, cols: ['σ_z|0⟩ = 1|0⟩ + 0|1⟩', 'σ_z|1⟩ = 0|0⟩ − 1|1⟩'] },
+      a:  { name: '降算符 a（2能階截斷）', m: [['0','1'],['0','0']], dag: [['0','0'],['1','0']], herm: false, cols: ['a|0⟩ = 0（撞到底部！）', 'a|1⟩ = 1|0⟩（降一階）'] },
+      ad: { name: '升算符 a†（2能階截斷）', m: [['0','0'],['1','0']], dag: [['0','1'],['0','0']], herm: false, cols: ['a†|0⟩ = 1|1⟩（升一階）', 'a†|1⟩ = 0（截斷）'] }
+    };
+    let opKey = 'sy', hlCol = 0, showDag = false;
+    root.innerHTML = `
+      <div class="sim-controls" style="justify-content:space-between">
+        <div class="sim-btn-row" id="mat-ops"></div>
+        <div class="sim-btn-row">
+          <button type="button" class="sim-btn active" id="col-0">高亮第 1 欄 (A|0⟩)</button>
+          <button type="button" class="sim-btn" id="col-1">高亮第 2 欄 (A|1⟩)</button>
+          <button type="button" class="sim-btn" id="tog-dag">切換顯示 A†</button>
+        </div>
+      </div>
+      <div class="readout-box" id="mat-stage"></div>
+    `;
+    const opsDiv = document.getElementById('mat-ops');
+    const stage = document.getElementById('mat-stage');
+    function render() {
+      opsDiv.innerHTML = Object.entries(ops).map(([k,v]) => `<button type="button" class="sim-btn ${k===opKey?'active':''}" data-k="${k}">${v.name}</button>`).join('');
+      opsDiv.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { opKey = b.dataset.k; render(); }));
+      document.getElementById('col-0').classList.toggle('active', hlCol === 0);
+      document.getElementById('col-1').classList.toggle('active', hlCol === 1);
+      document.getElementById('tog-dag').classList.toggle('active', showDag);
+      const op = ops[opKey];
+      const M = showDag ? op.dag : op.m;
+      stage.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center">
+          <div>
+            <div style="font-weight:750;margin-bottom:6px;color:var(--navy)">${showDag ? '伴隨矩陣 A†（共軛轉置）' : '原算符矩陣 A'}</div>
+            <div class="matrix-grid" style="grid-template-columns:repeat(2,1fr)">
+              <div class="matrix-cell ${!showDag && hlCol===0?'hl':''}">${M[0][0]}</div>
+              <div class="matrix-cell ${!showDag && hlCol===1?'hl':''}">${M[0][1]}</div>
+              <div class="matrix-cell ${!showDag && hlCol===0?'hl':''}">${M[1][0]}</div>
+              <div class="matrix-cell ${!showDag && hlCol===1?'hl':''}">${M[1][1]}</div>
+            </div>
+          </div>
+          <div style="flex:1;min-width:220px">
+            <div class="readout-metric"><span>目前聚焦欄位</span><strong>第 ${hlCol+1} 欄</strong></div>
+            <div class="readout-metric"><span>算符作用結果</span><strong>${op.cols[hlCol]}</strong></div>
+            <div class="readout-metric"><span>是否為厄米算符 (A† = A)</span><strong style="color:${op.herm?'var(--ok)':'var(--amber)'}">${op.herm ? '是（可觀測量）' : '否（a 與 a† 互為伴隨）'}</strong></div>
+          </div>
+        </div>
+      `;
+    }
+    document.getElementById('col-0').addEventListener('click', () => { hlCol = 0; showDag = false; render(); });
+    document.getElementById('col-1').addEventListener('click', () => { hlCol = 1; showDag = false; render(); });
+    document.getElementById('tog-dag').addEventListener('click', () => { showDag = !showDag; render(); });
+    render();
+    return;
+  }
+
+  /* 06: Aharonov-Bohm Effect */
+  if (type === 'aharonov-bohm') {
+    root.innerHTML = `
+      <div class="sim-controls">
+        <div class="ctrl-group"><label>螺線管內磁通量 Φ / Φ₀ <span id="v-ab">0.00</span></label><input type="range" id="s-ab" min="0" max="2" step="0.05" value="0"></div>
+      </div>
+      <div class="sim-stage">
+        <div class="canvas-box" id="c-box"></div>
+        <div class="readout-box" id="r-box"></div>
+      </div>
+    `;
+    const ctx = setupCanvas(document.getElementById('c-box'), 500, 280);
+    const sAb = document.getElementById('s-ab');
+    const rBox = document.getElementById('r-box');
+    function draw() {
+      const phi = Number(sAb.value);
+      document.getElementById('v-ab').textContent = phi.toFixed(2) + ' Φ₀';
+      const dPhi = 2 * Math.PI * phi;
+      const w = 500, h = 280;
+      ctx.clearRect(0, 0, w, h);
+      // Electron paths
+      ctx.strokeStyle = '#a9ead4'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(35, 140); ctx.quadraticCurveTo(155, 38, 290, 140); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(35, 140); ctx.quadraticCurveTo(155, 242, 290, 140); ctx.stroke();
+      // Solenoid in center
+      ctx.fillStyle = phi > 0 ? 'rgba(255,180,90,0.28)' : 'rgba(180,210,215,0.18)';
+      ctx.strokeStyle = '#ffcf81'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(165, 140, 26, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffcf81'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('B ≠ 0', 148, 144);
+      ctx.fillStyle = '#9dd8d0'; ctx.font = '12px sans-serif'; ctx.fillText('管外 B = 0（但 A ≠ 0）', 95, 26);
+      // Interference pattern on right
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+      ctx.beginPath(); ctx.moveTo(320, 20); ctx.lineTo(320, 260); ctx.stroke();
+      ctx.strokeStyle = '#79e7cf'; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let y = 24; y <= 256; y += 2) {
+        const yRel = (y - 140) / 26;
+        const env = Math.exp(-yRel*yRel / 12);
+        const inten = env * Math.pow(Math.cos(yRel * 1.4 - dPhi / 2), 2);
+        const x = 320 + inten * 150;
+        if (y === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      // Central reference line
+      ctx.strokeStyle = 'rgba(255,207,129,0.5)'; ctx.setLineDash([4,4]);
+      ctx.beginPath(); ctx.moveTo(310, 140); ctx.lineTo(485, 140); ctx.stroke(); ctx.setLineDash([]);
+      const centerI = Math.pow(Math.cos(dPhi / 2), 2);
+      rBox.innerHTML = `
+        <div class="readout-metric"><span>相對相位差 Δφ</span><strong>${(phi*2).toFixed(2)}π rad</strong></div>
+        <div class="readout-metric"><span>螢幕中央強度 I(0)</span><strong>${(centerI*100).toFixed(1)}%</strong></div>
+        <div class="readout-metric"><span>中央條紋狀態</span><strong>${centerI > 0.85 ? '亮紋（建設性干涉）' : centerI < 0.15 ? '暗紋（破壞性干涉！）' : '過渡平移中'}</strong></div>
+        <p style="margin:10px 0 0;font-size:.85rem;color:var(--muted)">試著把磁通量調到 <strong>0.50 Φ₀</strong>（中央亮紋變全暗），再調到 <strong>1.00 Φ₀</strong>（條紋平移一整格後完美復原）！</p>
+      `;
+    }
+    sAb.addEventListener('input', draw);
+    draw();
+    return;
+  }
+
+  /* 07: Quantum Dynamics (Schrodinger vs Heisenberg) */
+  if (type === 'dynamics') {
+    root.innerHTML = `
+      <div class="sim-controls">
+        <div class="ctrl-group"><label>演化時間 ωt <span id="v-dyn">0.00 rad</span></label><input type="range" id="s-dyn" min="0" max="6.28" step="0.05" value="0"></div>
+        <div class="sim-btn-row"><button type="button" class="sim-btn active" id="btn-dyn-play">暫停動畫</button></div>
+      </div>
+      <div class="sim-stage">
+        <div class="canvas-box" id="c-box"></div>
+        <div class="readout-box" id="r-box"></div>
+      </div>
+    `;
+    const ctx = setupCanvas(document.getElementById('c-box'), 500, 260);
+    const sDyn = document.getElementById('s-dyn');
+    const rBox = document.getElementById('r-box');
+    const btnPlay = document.getElementById('btn-dyn-play');
+    let playing = true, tVal = 0;
+
+    function drawCircle(cx, cy, r, title, stateAng, axisAng) {
+      ctx.strokeStyle = 'rgba(169,234,212,0.35)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.stroke();
+      ctx.fillStyle = '#d9fff2'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(title, cx - 64, 24);
+      // Observable axis A
+      const ax = Math.cos(axisAng)*r, ay = -Math.sin(axisAng)*r;
+      ctx.strokeStyle = '#ffcf81'; ctx.lineWidth = 2; ctx.setLineDash([4,3]);
+      ctx.beginPath(); ctx.moveTo(cx - ax, cy - ay); ctx.lineTo(cx + ax, cy + ay); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#ffcf81'; ctx.font = '11px sans-serif'; ctx.fillText('算符軸 A', cx + ax*0.72, cy + ay*0.72 - 6);
+      // State vector
+      const sx = Math.cos(stateAng)*r, sy = -Math.sin(stateAng)*r;
+      ctx.strokeStyle = '#79e7cf'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + sx, cy + sy); ctx.stroke();
+      ctx.fillStyle = '#d6ffe4'; ctx.beginPath(); ctx.arc(cx + sx, cy + sy, 5, 0, Math.PI*2); ctx.fill();
+      ctx.fillText('|ψ⟩', cx + sx*0.8 + 6, cy + sy*0.8 + 14);
+    }
+
+    function render(t) {
+      document.getElementById('v-dyn').textContent = t.toFixed(2) + ' rad';
+      sDyn.value = t.toFixed(2);
+      ctx.clearRect(0, 0, 500, 260);
+      drawCircle(130, 145, 84, '薛丁格繪景（態轉動）', t, 0);
+      drawCircle(370, 145, 84, '海森堡繪景（軸反轉）', 0, -t);
+      const exp = Math.cos(t);
+      rBox.innerHTML = `
+        <div class="readout-metric"><span>薛丁格 ⟨ψ(t)|σ_x|ψ(t)⟩</span><strong>${exp.toFixed(3)}</strong></div>
+        <div class="readout-metric"><span>海森堡 ⟨ψ(0)|σ_x(t)|ψ(0)⟩</span><strong>${exp.toFixed(3)}</strong></div>
+        <div class="readout-metric"><span>兩繪景差異</span><strong style="color:var(--ok)">0.000（完全等價）</strong></div>
+        <p style="margin:10px 0 0;font-size:.85rem;color:var(--muted)">左圖態向量逆時針轉 +ωt；右圖態向量不動、測量軸順時針轉 −ωt，兩者的相對夾角永遠相等！</p>
+      `;
+    }
+    function loop() {
+      if (playing) { tVal = (tVal + 0.025) % (Math.PI * 2); render(tVal); }
+      simAnimId = requestAnimationFrame(loop);
+    }
+    sDyn.addEventListener('input', () => { playing = false; btnPlay.textContent = '播放動畫'; btnPlay.classList.remove('active'); tVal = Number(sDyn.value); render(tVal); });
+    btnPlay.addEventListener('click', () => { playing = !playing; btnPlay.textContent = playing ? '暫停動畫' : '播放動畫'; btnPlay.classList.toggle('active', playing); });
+    render(0);
+    simAnimId = requestAnimationFrame(loop);
+    return;
+  }
+
+  /* 08: Selective Measurement */
+  if (type === 'selective-meas') {
+    let cnt0 = 0, cnt1 = 0, lastRes = '尚未測量';
+    root.innerHTML = `
+      <div class="sim-controls">
+        <div class="ctrl-group"><label>初始態角度 θ（|ψ⟩ = cosθ|0⟩ + sinθ|1⟩）<span id="v-sm">35°</span></label><input type="range" id="s-sm" min="0" max="90" value="35"></div>
+        <div class="sim-btn-row">
+          <button type="button" class="sim-btn active" id="btn-m1">測量 1 次</button>
+          <button type="button" class="sim-btn" id="btn-m50">重複準備並測 50 次</button>
+          <button type="button" class="sim-btn" id="btn-mreset">重置統計</button>
+        </div>
+      </div>
+      <div class="readout-box" id="r-box"></div>
+    `;
+    const sSm = document.getElementById('s-sm');
+    const rBox = document.getElementById('r-box');
+    function update() {
+      const th = Number(sSm.value) * Math.PI / 180;
+      document.getElementById('v-sm').textContent = sSm.value + '°';
+      const p0 = Math.cos(th)**2, p1 = Math.sin(th)**2;
+      const tot = cnt0 + cnt1;
+      const f0 = tot ? (cnt0/tot*100).toFixed(1) : '—';
+      const f1 = tot ? (cnt1/tot*100).toFixed(1) : '—';
+      rBox.innerHTML = `
+        <div class="readout-metric"><span>理論波恩機率 P(0) / P(1)</span><strong>${(p0*100).toFixed(1)}% / ${(p1*100).toFixed(1)}%</strong></div>
+        <div class="readout-metric"><span>最近一次測量結果與塌縮後狀態</span><strong>${lastRes}</strong></div>
+        <div class="readout-metric"><span>實驗累計統計（共 ${tot} 次）</span><strong>|0⟩: ${cnt0} 次 (${f0}%) · |1⟩: ${cnt1} 次 (${f1}%)</strong></div>
+        <div style="margin-top:12px;display:grid;gap:8px">
+          <div><small>|0⟩ 比例</small><div style="height:14px;background:#e6f0f0;border-radius:7px;overflow:hidden"><div style="height:100%;width:${tot?cnt0/tot*100:p0*100}%;background:var(--teal);transition:width .2s"></div></div></div>
+          <div><small>|1⟩ 比例</small><div style="height:14px;background:#e6f0f0;border-radius:7px;overflow:hidden"><div style="height:100%;width:${tot?cnt1/tot*100:p1*100}%;background:#d48232;transition:width .2s"></div></div></div>
+        </div>
+      `;
+    }
+    function measure(n) {
+      const p0 = Math.cos(Number(sSm.value) * Math.PI / 180)**2;
+      for (let i = 0; i < n; i++) {
+        if (Math.random() < p0) { cnt0++; lastRes = '測得 0 → 狀態投影更新為 |0⟩'; }
+        else { cnt1++; lastRes = '測得 1 → 狀態投影更新為 |1⟩'; }
+      }
+      update();
+    }
+    sSm.addEventListener('input', () => { cnt0=0; cnt1=0; lastRes='參數已變更，請重新測量'; update(); });
+    document.getElementById('btn-m1').addEventListener('click', () => measure(1));
+    document.getElementById('btn-m50').addEventListener('click', () => measure(50));
+    document.getElementById('btn-mreset').addEventListener('click', () => { cnt0=0; cnt1=0; lastRes='尚未測量'; update(); });
+    update();
+    return;
+  }
+
+  /* 09: Density Matrices & Bloch Ball */
+  if (type === 'density-matrix') {
+    root.innerHTML = `
+      <div class="sim-controls">
+        <div class="ctrl-group"><label>布洛赫向量長度 r（純度控制）<span id="v-dm-r">1.00</span></label><input type="range" id="s-dm-r" min="0" max="1" step="0.02" value="1"></div>
+        <div class="ctrl-group"><label>極角 θ <span id="v-dm-th">90°</span></label><input type="range" id="s-dm-th" min="0" max="180" value="90"></div>
+        <div class="sim-btn-row">
+          <button type="button" class="sim-btn" id="dm-plus">同調疊加 |+⟩</button>
+          <button type="button" class="sim-btn" id="dm-mix">50/50 混合態</button>
+        </div>
+      </div>
+      <div class="sim-stage">
+        <div class="canvas-box" id="c-box"></div>
+        <div class="readout-box" id="r-box"></div>
+      </div>
+    `;
+    const ctx = setupCanvas(document.getElementById('c-box'), 460, 280);
+    const sR = document.getElementById('s-dm-r'), sTh = document.getElementById('s-dm-th'), rBox = document.getElementById('r-box');
+    function draw() {
+      const r = Number(sR.value), th = Number(sTh.value) * Math.PI / 180;
+      document.getElementById('v-dm-r').textContent = r.toFixed(2);
+      document.getElementById('v-dm-th').textContent = sTh.value + '°';
+      const rx = r * Math.sin(th), rz = r * Math.cos(th);
+      const r00 = 0.5*(1+rz), r11 = 0.5*(1-rz), r01 = 0.5*rx;
+      const purity = 0.5*(1 + r*r);
+
+      ctx.clearRect(0, 0, 460, 280);
+      const cx = 230, cy = 140, R = 104;
+      drawAxes(ctx, 460, 280, cx, cy, 'x (|+⟩)', 'z (|0⟩)');
+      ctx.fillStyle = 'rgba(169,234,212,0.08)';
+      ctx.strokeStyle = 'rgba(169,234,212,0.55)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = r > 0.98 ? '#79e7cf' : '#ffcf81'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + rx*R, cy - rz*R); ctx.stroke();
+      ctx.fillStyle = r > 0.98 ? '#d6ffe4' : '#ffcf81';
+      ctx.beginPath(); ctx.arc(cx + rx*R, cy - rz*R, 6, 0, Math.PI*2); ctx.fill();
+
+      rBox.innerHTML = `
+        <div style="font-weight:750;margin-bottom:4px;color:var(--navy)">密度矩陣 ρ = ½(I + r·σ)</div>
+        <div class="matrix-grid" style="grid-template-columns:repeat(2,1fr)">
+          <div class="matrix-cell">${r00.toFixed(2)}</div>
+          <div class="matrix-cell ${Math.abs(r01)>0.05?'hl':''}">${r01.toFixed(2)}</div>
+          <div class="matrix-cell ${Math.abs(r01)>0.05?'hl':''}">${r01.toFixed(2)}</div>
+          <div class="matrix-cell">${r11.toFixed(2)}</div>
+        </div>
+        <div class="readout-metric"><span>純度 Tr(ρ²)</span><strong>${purity.toFixed(3)}</strong></div>
+        <div class="readout-metric"><span>狀態類型</span><strong style="color:${purity>0.99?'var(--ok)':'var(--amber)'}">${purity>0.99?'純態（球面）':r<0.02?'最大混合態（球心）':'部分混合態（球內）'}</strong></div>
+        <p style="margin:8px 0 0;font-size:.84rem;color:var(--muted)">注意亮綠色<strong>非對角項 ρ₀₁</strong>：疊加態 |+⟩ 的 ρ₀₁ = 0.50，而 50/50 混合態的 ρ₀₁ = 0.00（完全失去量子同調性）！</p>
+      `;
+    }
+    sR.addEventListener('input', draw); sTh.addEventListener('input', draw);
+    document.getElementById('dm-plus').addEventListener('click', () => { sR.value = 1; sTh.value = 90; draw(); });
+    document.getElementById('dm-mix').addEventListener('click', () => { sR.value = 0; sTh.value = 90; draw(); });
+    draw();
+    return;
+  }
+
+  /* 10: Heisenberg Picture */
+  if (type === 'heisenberg') {
+    root.innerHTML = `
+      <div class="sim-controls">
+        <div class="ctrl-group"><label>進動頻率 ω₀ <span id="v-hp-w">1.5</span></label><input type="range" id="s-hp-w" min="0.5" max="3" step="0.1" value="1.5"></div>
+        <div class="ctrl-group"><label>時間 t <span id="v-hp-t">1.0</span></label><input type="range" id="s-hp-t" min="0" max="6" step="0.1" value="1.0"></div>
+      </div>
+      <div class="sim-stage">
+        <div class="canvas-box" id="c-box"></div>
+        <div class="readout-box" id="r-box"></div>
+      </div>
+    `;
+    const ctx = setupCanvas(document.getElementById('c-box'), 480, 260);
+    const sW = document.getElementById('s-hp-w'), sT = document.getElementById('s-hp-t'), rBox = document.getElementById('r-box');
+    function draw() {
+      const w0 = Number(sW.value), tNow = Number(sT.value);
+      document.getElementById('v-hp-w').textContent = w0.toFixed(1);
+      document.getElementById('v-hp-t').textContent = tNow.toFixed(1);
+      ctx.clearRect(0, 0, 480, 260);
+      drawAxes(ctx, 480, 260, 40, 130, '時間 t', '⟨σ(t)⟩');
+      const plot = (fn, color) => {
+        ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let i = 0; i <= 200; i++) {
+          const t = i / 200 * 6;
+          const x = 40 + t / 6 * 410, y = 130 - fn(t) * 85;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      };
+      plot(t => Math.cos(w0*t), '#79e7cf');
+      plot(t => Math.sin(w0*t), '#ffcf81');
+      plot(() => 0.4, '#8db9ff');
+      const tx = 40 + tNow / 6 * 410;
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.setLineDash([4,4]);
+      ctx.beginPath(); ctx.moveTo(tx, 20); ctx.lineTo(tx, 240); ctx.stroke(); ctx.setLineDash([]);
+      rBox.innerHTML = `
+        <div class="readout-metric"><span style="color:#087a74">● ⟨σ_x(t)⟩ = cos(ω₀t)</span><strong>${Math.cos(w0*tNow).toFixed(3)}</strong></div>
+        <div class="readout-metric"><span style="color:#aa652b">● ⟨σ_y(t)⟩ = sin(ω₀t)</span><strong>${Math.sin(w0*tNow).toFixed(3)}</strong></div>
+        <div class="readout-metric"><span style="color:#3a6b9d">● ⟨σ_z(t)⟩（[H,σ_z]=0 守恆）</span><strong>0.400（恆不變）</strong></div>
+        <p style="margin:8px 0 0;font-size:.85rem;color:var(--muted)">因為 H ∝ σ_z，只有 σ_z 與 H 對易而保持水平直線；σ_x 與 σ_y 彼此互為導數而呈現正弦振盪。</p>
+      `;
+    }
+    sW.addEventListener('input', draw); sT.addEventListener('input', draw);
+    draw();
+    return;
+  }
+
+  /* 11: Baker-Hausdorff Lemma */
+  if (type === 'bch') {
+    root.innerHTML = `
+      <div class="sim-controls">
+        <div class="ctrl-group"><label>展開參數 λ <span id="v-bch-l">1.20 rad</span></label><input type="range" id="s-bch-l" min="0" max="3.14" step="0.05" value="1.2"></div>
+        <div class="ctrl-group"><label>巢狀對易子截斷階數 N <span id="v-bch-n">2 階</span></label><input type="range" id="s-bch-n" min="0" max="6" step="1" value="2"></div>
+      </div>
+      <div class="sim-stage">
+        <div class="canvas-box" id="c-box"></div>
+        <div class="readout-box" id="r-box"></div>
+      </div>
+    `;
+    const ctx = setupCanvas(document.getElementById('c-box'), 480, 260);
+    const sL = document.getElementById('s-bch-l'), sN = document.getElementById('s-bch-n'), rBox = document.getElementById('r-box');
+    const fact = n => { let r=1; for(let i=2;i<=n;i++) r*=i; return r; };
+    function draw() {
+      const lam = Number(sL.value), N = Number(sN.value);
+      document.getElementById('v-bch-l').textContent = lam.toFixed(2) + ' rad';
+      document.getElementById('v-bch-n').textContent = N + ' 階';
+      // e^{i lam sz/2} sx e^{-i lam sz/2} = cos(lam) sx - sin(lam) sy
+      let cx = 0, cy = 0;
+      for (let k = 0; k <= N; k++) {
+        const term = Math.pow(lam, k) / fact(k);
+        if (k % 2 === 0) cx += ((k/2)%2===0 ? 1 : -1) * term;
+        else cy += (((k-1)/2)%2===0 ? -1 : 1) * term;
+      }
+      const ex = Math.cos(lam), ey = -Math.sin(lam);
+      const err = Math.hypot(cx - ex, cy - ey);
+      ctx.clearRect(0, 0, 480, 260);
+      const ox = 240, oy = 130, R = 90;
+      drawAxes(ctx, 480, 260, ox, oy, 'σ_x', 'σ_y');
+      ctx.strokeStyle = 'rgba(169,234,212,0.28)'; ctx.beginPath(); ctx.arc(ox, oy, R, 0, Math.PI*2); ctx.stroke();
+      // Exact
+      ctx.strokeStyle = '#79e7cf'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + ex*R, oy - ey*R); ctx.stroke();
+      // Approx
+      ctx.strokeStyle = '#ffcf81'; ctx.lineWidth = 2.5; ctx.setLineDash([5,4]);
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + cx*R, oy - cy*R); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#ffcf81'; ctx.beginPath(); ctx.arc(ox + cx*R, oy - cy*R, 5, 0, Math.PI*2); ctx.fill();
+      rBox.innerHTML = `
+        <div class="readout-metric"><span>精確值 (cos λ, −sin λ)</span><strong>(${ex.toFixed(3)}, ${ey.toFixed(3)})</strong></div>
+        <div class="readout-metric"><span>BCH 前 ${N} 階逼近</span><strong>(${cx.toFixed(3)}, ${cy.toFixed(3)})</strong></div>
+        <div class="readout-metric"><span>逼近誤差</span><strong style="color:${err<0.02?'var(--ok)':'var(--amber)'}">${err.toFixed(4)}</strong></div>
+        <p style="margin:8px 0 0;font-size:.84rem;color:var(--muted)">把階數 N 從 0 慢慢拉到 6，觀察橘色虛線如何透過巢狀對易子迅速貼合青色精確旋轉向量！</p>
+      `;
+    }
+    sL.addEventListener('input', draw); sN.addEventListener('input', draw);
+    draw();
+    return;
+  }
+
+  /* 12: Quantum Numbers & Orbitals */
+  if (type === 'quantum-numbers') {
+    let n = 2, l = 1, m = 0, ms = '+½';
+    const lNames = ['s (球形)', 'p (啞鈴形)', 'd (梅花形)', 'f (複雜瓣狀)'];
+    root.innerHTML = `
+      <div class="sim-controls">
+        <div class="ctrl-group"><label>主量子數 n</label><select id="qn-n"><option value="1">n = 1</option><option value="2" selected>n = 2</option><option value="3">n = 3</option><option value="4">n = 4</option></select></div>
+        <div class="ctrl-group"><label>角動量 ℓ (0 ~ n−1)</label><select id="qn-l"></select></div>
+        <div class="ctrl-group"><label>磁量子數 m_ℓ (−ℓ ~ +ℓ)</label><select id="qn-m"></select></div>
+        <div class="ctrl-group"><label>自旋 m_s</label><select id="qn-ms"><option value="+½">+½ (↑)</option><option value="−½">−½ (↓)</option></select></div>
+      </div>
+      <div class="sim-stage">
+        <div class="canvas-box" id="c-box"></div>
+        <div class="readout-box" id="r-box"></div>
+      </div>
+    `;
+    const ctx = setupCanvas(document.getElementById('c-box'), 460, 270);
+    const selN = document.getElementById('qn-n'), selL = document.getElementById('qn-l'), selM = document.getElementById('qn-m'), selMs = document.getElementById('qn-ms');
+    const rBox = document.getElementById('r-box');
+
+    function syncSelects() {
+      n = Number(selN.value);
+      if (l >= n) l = n - 1;
+      selL.innerHTML = '';
+      for (let i = 0; i < n; i++) selL.innerHTML += `<option value="${i}" ${i===l?'selected':''}>ℓ = ${i} (${lNames[i]})</option>`;
+      if (Math.abs(m) > l) m = 0;
+      selM.innerHTML = '';
+      for (let i = -l; i <= l; i++) selM.innerHTML += `<option value="${i}" ${i===m?'selected':''}>m_ℓ = ${i>0?'+'+i:i}</option>`;
+      draw();
+    }
+    function angularAmp(ll, mm, th) {
+      const c = Math.cos(th), s = Math.sin(th), am = Math.abs(mm);
+      if (ll === 0) return 0.75;
+      if (ll === 1) return am === 0 ? Math.abs(c) : 0.85 * Math.abs(s);
+      if (ll === 2) return am === 0 ? Math.abs(3*c*c - 1)*0.55 : am === 1 ? Math.abs(s*c)*1.9 : s*s*0.95;
+      return am === 0 ? Math.abs(5*c*c*c - 3*c)*0.5 : Math.abs(Math.sin((ll+1)*th))*0.85;
+    }
+    function draw() {
+      l = Number(selL.value); m = Number(selM.value); ms = selMs.value;
+      ctx.clearRect(0, 0, 460, 270);
+      const cx = 230, cy = 135, R = 95;
+      drawAxes(ctx, 460, 270, cx, cy, 'x 平面', 'z 軸');
+      ctx.fillStyle = 'rgba(121,231,207,0.28)'; ctx.strokeStyle = '#79e7cf'; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 360; i++) {
+        const ang = i * Math.PI / 180;
+        const r = R * angularAmp(l, m, ang);
+        const x = cx + r * Math.sin(ang), y = cy - r * Math.cos(ang);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      const subName = `${n}${['s','p','d','f'][l]}`;
+      rBox.innerHTML = `
+        <div class="readout-metric"><span>目前軌域代號</span><strong>${subName}（m_ℓ = ${m}, m_s = ${ms}）</strong></div>
+        <div class="readout-metric"><span>氫原子能階 E_n</span><strong>${(-13.6/(n*n)).toFixed(2)} eV</strong></div>
+        <div class="readout-metric"><span>總節面數 (徑向 + 角度)</span><strong>${n-1}（${n-l-1} 徑向 + ${l} 角度）</strong></div>
+        <div class="readout-metric"><span>第 ${n} 殼層最大容納電子數 2n²</span><strong>${2*n*n} 顆電子</strong></div>
+      `;
+    }
+    selN.addEventListener('change', syncSelects);
+    selL.addEventListener('change', () => { l = Number(selL.value); syncSelects(); });
+    selM.addEventListener('change', draw);
+    selMs.addEventListener('change', draw);
+    syncSelects();
+    return;
+  }
+
+  /* 13: Clebsch-Gordan Coefficients */
+  if (type === 'clebsch-gordan') {
+    const sets = {
+      'half-half': {
+        label: '½ ⊗ ½ = 1 ⊕ 0（總共 4 個態）',
+        rows: [
+          ['|J=1, M=+1⟩', '1 · |+½, +½⟩', '最高權重態，直接唯一對應'],
+          ['|J=1, M=0⟩', '(1/√2)|+½, −½⟩ + (1/√2)|−½, +½⟩', '對 |1,+1⟩ 作用降算符 J_− 後正規化'],
+          ['|J=1, M=−1⟩', '1 · |−½, −½⟩', '再作用一次降算符 J_−'],
+          ['|J=0, M=0⟩', '(1/√2)|+½, −½⟩ − (1/√2)|−½, +½⟩', '與 |1,0⟩ 正交的唯一態（單重態）']
+        ]
+      },
+      'one-half': {
+        label: '1 ⊗ ½ = 3/2 ⊕ 1/2（總共 6 個態）',
+        rows: [
+          ['|3/2, +3/2⟩', '1 · |+1, +½⟩', '最高態'],
+          ['|3/2, +1/2⟩', '√(1/3)|+1, −½⟩ + √(2/3)|0, +½⟩', '降算符 J_− 推導；係數平方和 = 1/3 + 2/3 = 1'],
+          ['|1/2, +1/2⟩', '√(2/3)|+1, −½⟩ − √(1/3)|0, +½⟩', '與 |3/2, +1/2⟩ 正交！'],
+          ['|3/2, −1/2⟩', '√(2/3)|0, −½⟩ + √(1/3)|−1, +½⟩', '對稱係數'],
+          ['|1/2, −1/2⟩', '√(1/3)|0, −½⟩ − √(2/3)|−1, +½⟩', '與 |3/2, −1/2⟩ 正交']
+        ]
+      },
+      'one-one': {
+        label: '1 ⊗ 1 = 2 ⊕ 1 ⊕ 0（總共 9 個態，列出 M=0 子空間）',
+        rows: [
+          ['|J=2, M=0⟩', '√(1/6)|+1,−1⟩ + √(2/3)|0,0⟩ + √(1/6)|−1,+1⟩', '對稱張量態（平方和 = 1）'],
+          ['|J=1, M=0⟩', '√(1/2)|+1,−1⟩ + 0|0,0⟩ − √(1/2)|−1,+1⟩', '反對稱向量態（注意 |0,0⟩ 係數為 0！）'],
+          ['|J=0, M=0⟩', '√(1/3)|+1,−1⟩ − √(1/3)|0,0⟩ + √(1/3)|−1,+1⟩', '旋轉不變純量態']
+        ]
+      }
+    };
+    let cur = 'one-half';
+    root.innerHTML = `<div class="sim-controls"><div class="sim-btn-row" id="cg-btns"></div></div><div class="readout-box" id="cg-body"></div>`;
+    const btns = document.getElementById('cg-btns'), body = document.getElementById('cg-body');
+    function render() {
+      btns.innerHTML = Object.entries(sets).map(([k,v]) => `<button type="button" class="sim-btn ${k===cur?'active':''}" data-k="${k}">${v.label.split('（')[0]}</button>`).join('');
+      btns.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.k; render(); }));
+      const s = sets[cur];
+      body.innerHTML = `
+        <div style="font-weight:750;margin-bottom:10px;color:var(--navy)">${s.label}</div>
+        <div class="table-wrap"><table class="qm-table">
+          <thead><tr><th>耦合基底 |J, M⟩</th><th>非耦合基底展開（CG 係數）</th><th>推導邏輯</th></tr></thead>
+          <tbody>${s.rows.map(r => `<tr><td><strong>${r[0]}</strong></td><td style="font-family:Georgia,serif">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody>
+        </table></div>
+      `;
+    }
+    render();
+    return;
+  }
+
+  /* 14: Adding Two Spin-1/2 Particles */
+  if (type === 'two-spins') {
+    const states = [
+      { id:'t1', name:'三重態 |1, +1⟩', expr:'|↑↑⟩', S:1, M:'+1', sym:'+1（對稱）', s1s2:'+¼ ℏ²', corr:'若測得粒子 1 為 ↑，粒子 2 必為 ↑（100% 正相關，無糾纏）' },
+      { id:'t0', name:'三重態 |1, 0⟩', expr:'(|↑↓⟩ + |↓↑⟩) / √2', S:1, M:'0', sym:'+1（對稱）', s1s2:'+¼ ℏ²', corr:'最大糾纏！沿 z 軸量測永遠一上一下；交換 1↔2 完全不變。' },
+      { id:'tm', name:'三重態 |1, −1⟩', expr:'|↓↓⟩', S:1, M:'−1', sym:'+1（對稱）', s1s2:'+¼ ℏ²', corr:'兩顆粒子皆確定自旋向下。' },
+      { id:'s0', name:'單重態 |0, 0⟩', expr:'(|↑↓⟩ − |↓↑⟩) / √2', S:0, M:'0', sym:'−1（反對稱！）', s1s2:'−¾ ℏ²', corr:'最大糾纏且旋轉不變！無論沿 x, y 或 z 任何方向測，兩粒子永遠完全反向！' }
+    ];
+    let cur = 3, swapped = false;
+    root.innerHTML = `
+      <div class="sim-controls" style="justify-content:space-between">
+        <div class="sim-btn-row" id="ts-btns"></div>
+        <button type="button" class="sim-btn" id="ts-swap">🔄 執行粒子交換 P₁₂ (1 ↔ 2)</button>
+      </div>
+      <div class="readout-box" id="ts-body"></div>
+    `;
+    const btns = document.getElementById('ts-btns'), body = document.getElementById('ts-body');
+    function render() {
+      btns.innerHTML = states.map((s,i) => `<button type="button" class="sim-btn ${i===cur?'active':''}" data-i="${i}">${s.name}</button>`).join('');
+      btns.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { cur = Number(b.dataset.i); swapped = false; render(); }));
+      const s = states[cur];
+      const signPrefix = swapped ? (s.S === 0 ? '− ' : '+ ') : '';
+      body.innerHTML = `
+        <div class="formula-box">${signPrefix}${s.expr} ${swapped ? (s.S===0 ? '  ← 交換後多出負號！(反對稱)' : '  ← 交換後完全不變！(對稱)') : ''}</div>
+        <div class="readout-metric"><span>總自旋量子數 S 與投影 M</span><strong>S = ${s.S}，M = ${s.M}</strong></div>
+        <div class="readout-metric"><span>交換對稱性 P₁₂ 本徵值</span><strong style="color:${s.S===0?'var(--amber)':'var(--ok)'}">${s.sym}</strong></div>
+        <div class="readout-metric"><span>自旋耦合內積 ⟨S₁·S₂⟩</span><strong>${s.s1s2}</strong></div>
+        <p style="margin:10px 0 0;font-size:.88rem;color:var(--muted)"><strong>量測特性：</strong>${s.corr}</p>
+      `;
+    }
+    document.getElementById('ts-swap').addEventListener('click', () => { swapped = !swapped; render(); });
+    render();
+    return;
+  }
+
+  /* 15: Scalars, Vectors, Spinors & Rotations */
+  if (type === 'spinor-rot') {
+    root.innerHTML = `
+      <div class="sim-controls">
+        <div class="ctrl-group"><label>空間旋轉角度 θ（試著轉到 360° 與 720°！）<span id="v-sr">0°</span></label><input type="range" id="s-sr" min="0" max="720" step="5" value="0"></div>
+        <div class="sim-btn-row">
+          <button type="button" class="sim-btn" id="sr-360">跳到 360° (2π)</button>
+          <button type="button" class="sim-btn" id="sr-720">跳到 720° (4π)</button>
+        </div>
+      </div>
+      <div class="sim-stage">
+        <div class="canvas-box" id="c-box"></div>
+        <div class="readout-box" id="r-box"></div>
+      </div>
+    `;
+    const ctx = setupCanvas(document.getElementById('c-box'), 500, 240);
+    const sSr = document.getElementById('s-sr'), rBox = document.getElementById('r-box');
+    function drawDial(cx, cy, r, ang, label, color) {
+      ctx.strokeStyle = 'rgba(180,230,225,0.3)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.stroke();
+      ctx.strokeStyle = color; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + r*Math.cos(ang), cy - r*Math.sin(ang)); ctx.stroke();
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(cx + r*Math.cos(ang), cy - r*Math.sin(ang), 5, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#e4faf5'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(label, cx - 42, cy + r + 24);
+    }
+    function draw() {
+      const deg = Number(sSr.value), rad = deg * Math.PI / 180;
+      document.getElementById('v-sr').textContent = deg + '°';
+      ctx.clearRect(0, 0, 500, 240);
+      drawDial(90, 110, 58, 0, '純量（0倍角）', '#8db9ff');
+      drawDial(250, 110, 58, rad, '向量（1倍角）', '#79e7cf');
+      drawDial(410, 110, 58, rad / 2, '旋量（½倍角！）', '#ffcf81');
+      const spinPhase = Math.cos(rad / 2);
+      rBox.innerHTML = `
+        <div class="readout-metric"><span>向量相位因子 e^{−iθ}</span><strong>${deg%360===0?'已復原 (+1)':'旋轉中'}</strong></div>
+        <div class="readout-metric"><span>旋量實部 cos(θ/2)</span><strong style="color:${spinPhase<-0.9?'var(--amber)':'var(--teal)'}">${spinPhase.toFixed(3)}</strong></div>
+        <div class="readout-metric"><span>旋量狀態</span><strong>${deg===360?'−|ψ⟩（翻轉負號！）':deg===720?'+|ψ⟩（轉兩圈才真正復原！）':deg===0?'+|ψ⟩（初始態）':'相位演變中'}</strong></div>
+      `;
+    }
+    sSr.addEventListener('input', draw);
+    document.getElementById('sr-360').addEventListener('click', () => { sSr.value = 360; draw(); });
+    document.getElementById('sr-720').addEventListener('click', () => { sSr.value = 720; draw(); });
+    draw();
+    return;
+  }
+
+  /* 16: Infinitesimal Rotations & Spin Rotation Operators */
+  if (type === 'infinitesimal-rot') {
+    root.innerHTML = `
+      <div class="sim-controls">
+        <div class="ctrl-group"><label>繞 y 軸旋轉角 φ <span id="v-ir-p">90°</span></label><input type="range" id="s-ir-p" min="0" max="180" value="90"></div>
+        <div class="ctrl-group"><label>無窮小步數 N <span id="v-ir-n">4 步</span></label><input type="range" id="s-ir-n" min="1" max="30" value="4"></div>
+      </div>
+      <div class="sim-stage">
+        <div class="canvas-box" id="c-box"></div>
+        <div class="readout-box" id="r-box"></div>
+      </div>
+    `;
+    const ctx = setupCanvas(document.getElementById('c-box'), 460, 260);
+    const sP = document.getElementById('s-ir-p'), sN = document.getElementById('s-ir-n'), rBox = document.getElementById('r-box');
+    function draw() {
+      const phi = Number(sP.value) * Math.PI / 180, N = Number(sN.value);
+      document.getElementById('v-ir-p').textContent = sP.value + '°';
+      document.getElementById('v-ir-n').textContent = N + ' 步';
+      // Multiply (I - i (phi/2N) sigma_y)^N applied to [1,0]
+      let a = 1, b = 0, step = phi / (2 * N);
+      const pts = [[a, b]];
+      for (let i = 0; i < N; i++) {
+        // -i * sigma_y = [[0, -1], [1, 0]]
+        const na = a - step * b, nb = step * a + b;
+        a = na; b = nb;
+        pts.push([a, b]);
+      }
+      ctx.clearRect(0, 0, 460, 260);
+      const ox = 230, oy = 185, R = 120;
+      drawAxes(ctx, 460, 260, ox, oy, '|↓⟩ 振幅', '|↑⟩ 振幅');
+      ctx.strokeStyle = 'rgba(121,231,207,0.35)'; ctx.beginPath(); ctx.arc(ox, oy, R, -Math.PI, 0); ctx.stroke();
+      // Exact point
+      const ea = Math.cos(phi/2), eb = Math.sin(phi/2);
+      ctx.strokeStyle = '#79e7cf'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + eb*R, oy - ea*R); ctx.stroke();
+      // Step-by-step polygon
+      ctx.strokeStyle = '#ffcf81'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      pts.forEach(([pa, pb], i) => {
+        const x = ox + pb*R, y = oy - pa*R;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      const norm = Math.hypot(a, b);
+      rBox.innerHTML = `
+        <div class="readout-metric"><span>精確值 cos(φ/2)|↑⟩ + sin(φ/2)|↓⟩</span><strong>(${ea.toFixed(3)}, ${eb.toFixed(3)})</strong></div>
+        <div class="readout-metric"><span>${N} 步連乘結果 (範數)</span><strong>(${a.toFixed(3)}, ${b.toFixed(3)}) · ‖ψ‖=${norm.toFixed(3)}</strong></div>
+        <div class="readout-metric"><span>測得 |↑⟩ 的機率 cos²(φ/2)</span><strong>${(ea*ea*100).toFixed(1)}%</strong></div>
+        <p style="margin:8px 0 0;font-size:.84rem;color:var(--muted)">把步數 N 拉大，觀察橘色折線如何緊貼單位圓收斂到精確么正旋轉 exp(−i φ σ_y / 2)！</p>
+      `;
+    }
+    sP.addEventListener('input', draw); sN.addEventListener('input', draw);
+    draw();
+    return;
+  }
+
+  /* 17: Time-Energy Uncertainty */
+  if (type === 'time-energy') {
+    root.innerHTML = `
+      <div class="sim-controls">
+        <div class="ctrl-group"><label>能量標準差 ΔE（ℏ = 1）<span id="v-te">1.00</span></label><input type="range" id="s-te" min="0.2" max="3.0" step="0.1" value="1.0"></div>
+      </div>
+      <div class="sim-stage">
+        <div class="canvas-box" id="c-box"></div>
+        <div class="readout-box" id="r-box"></div>
+      </div>
+    `;
+    const ctx = setupCanvas(document.getElementById('c-box'), 480, 260);
+    const sTe = document.getElementById('s-te'), rBox = document.getElementById('r-box');
+    function draw() {
+      const dE = Number(sTe.value);
+      document.getElementById('v-te').textContent = dE.toFixed(2);
+      const tauOrtho = Math.PI / (2 * dE);
+      ctx.clearRect(0, 0, 480, 260);
+      drawAxes(ctx, 480, 260, 44, 220, '時間 t', '存活機率 |⟨ψ(0)|ψ(t)⟩|²');
+      ctx.strokeStyle = '#79e7cf'; ctx.lineWidth = 2.8; ctx.beginPath();
+      for (let i = 0; i <= 220; i++) {
+        const t = i / 220 * 5;
+        const val = Math.pow(Math.cos(dE * t), 2);
+        const x = 44 + t / 5 * 410, y = 220 - val * 170;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      if (tauOrtho <= 5) {
+        const tx = 44 + tauOrtho / 5 * 410;
+        ctx.strokeStyle = '#ffcf81'; ctx.setLineDash([4,4]); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(tx, 35); ctx.lineTo(tx, 220); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#ffcf81'; ctx.font = 'bold 12px sans-serif';
+        ctx.fillText(`正交時間 τ⊥ = ${tauOrtho.toFixed(2)}`, Math.min(tx + 6, 345), 55);
+      }
+      rBox.innerHTML = `
+        <div class="readout-metric"><span>能量標準差 ΔE</span><strong>${dE.toFixed(2)}</strong></div>
+        <div class="readout-metric"><span>最短正交時間 τ⊥ = πℏ / (2ΔE)</span><strong>${tauOrtho.toFixed(3)}</strong></div>
+        <div class="readout-metric"><span>乘積 ΔE · τ⊥</span><strong>${(dE*tauOrtho).toFixed(3)} (= π/2 ≥ 1/2)</strong></div>
+        <p style="margin:8px 0 0;font-size:.85rem;color:var(--muted)">把 ΔE 調大，曲線降到 0（完全變成新狀態）所需的時間 τ⊥ 立刻縮短；把 ΔE 調小，系統演化就變慢！</p>
+      `;
+    }
+    sTe.addEventListener('input', draw);
+    draw();
+    return;
+  }
+
+  /* 18: Ladder Operators */
+  if (type === 'ladder') {
+    let n = 0;
+    root.innerHTML = `
+      <div class="sim-controls" style="justify-content:space-between">
+        <div class="sim-btn-row">
+          <button type="button" class="sim-btn active" id="lad-up">↑ 作用升算符 a†</button>
+          <button type="button" class="sim-btn" id="lad-down">↓ 作用降算符 a</button>
+        </div>
+        <div id="lad-msg" style="font-weight:700;color:var(--teal)">目前能階：|0⟩（基態）</div>
+      </div>
+      <div class="sim-stage">
+        <div class="canvas-box" id="c-box"></div>
+        <div class="readout-box" id="r-box"></div>
+      </div>
+    `;
+    const ctx = setupCanvas(document.getElementById('c-box'), 480, 270);
+    const rBox = document.getElementById('r-box'), msg = document.getElementById('lad-msg');
+    function hermite(k, x) {
+      if (k === 0) return 1;
+      if (k === 1) return 2*x;
+      let h0 = 1, h1 = 2*x;
+      for (let i = 2; i <= k; i++) { const h2 = 2*x*h1 - 2*(i-1)*h0; h0 = h1; h1 = h2; }
+      return h1;
+    }
+    const fact = k => { let r=1; for(let i=2;i<=k;i++) r*=i; return r; };
+    function draw(statusText) {
+      if (statusText) msg.textContent = statusText;
+      ctx.clearRect(0, 0, 480, 270);
+      drawAxes(ctx, 480, 270, 240, 200, '位置 x', 'ψₙ(x), |ψₙ|²');
+      // Parabola V(x)
+      ctx.strokeStyle = 'rgba(255,207,129,0.4)'; ctx.lineWidth = 1.5; ctx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const x = -4 + i/200*8;
+        const px = 240 + x*52, py = 200 - 0.5*x*x*24;
+        if (i===0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      const norm = 1 / Math.sqrt(Math.pow(2, n) * fact(n) * Math.sqrt(Math.PI));
+      // Wavefunction psi_n
+      ctx.strokeStyle = '#79e7cf'; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let i = 0; i <= 220; i++) {
+        const x = -4 + i/220*8;
+        const psi = norm * hermite(n, x) * Math.exp(-x*x/2);
+        const px = 240 + x*52, py = 140 - psi*95;
+        if (i===0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      // Prob density |psi|^2
+      ctx.fillStyle = 'rgba(121,231,207,0.22)'; ctx.beginPath(); ctx.moveTo(32, 200);
+      for (let i = 0; i <= 220; i++) {
+        const x = -4 + i/220*8;
+        const p = Math.pow(norm * hermite(n, x) * Math.exp(-x*x/2), 2);
+        ctx.lineTo(240 + x*52, 200 - p*155);
+      }
+      ctx.lineTo(448, 200); ctx.closePath(); ctx.fill();
+      rBox.innerHTML = `
+        <div class="readout-metric"><span>目前數態</span><strong>|${n}⟩</strong></div>
+        <div class="readout-metric"><span>能階能量 Eₙ = (n + ½)ℏω</span><strong>${(n + 0.5).toFixed(1)} ℏω</strong></div>
+        <div class="readout-metric"><span>波函數節點數</span><strong>${n} 個節點</strong></div>
+        <div class="readout-metric"><span>不確定度乘積 Δx Δp</span><strong>${(n + 0.5).toFixed(1)} ℏ</strong></div>
+      `;
+    }
+    document.getElementById('lad-up').addEventListener('click', () => {
+      if (n < 6) { const prev = n; n++; draw(`a†|${prev}⟩ = √${n}|${n}⟩（能量 +ℏω）`); }
+      else draw('已達示範最高階 |6⟩');
+    });
+    document.getElementById('lad-down').addEventListener('click', () => {
+      if (n > 0) { const prev = n; n--; draw(`a|${prev}⟩ = √${prev}|${n}⟩（能量 −ℏω）`); }
+      else draw('a|0⟩ = 0！撞到底部零向量，無法再降階（保留零點能 ½ℏω）');
+    });
+    draw();
+    return;
+  }
+
+  /* 19: Coherent-State Wave Packet */
+  if (type === 'coherent-wavepacket') {
+    root.innerHTML = `
+      <div class="sim-controls">
+        <div class="ctrl-group"><label>初始位移振幅 x₀ <span id="v-cw">2.0</span></label><input type="range" id="s-cw" min="0" max="3" step="0.2" value="2.0"></div>
+        <div class="sim-btn-row"><button type="button" class="sim-btn active" id="cw-play">暫停振盪</button></div>
+      </div>
+      <div class="sim-stage">
+        <div class="canvas-box" id="c-box"></div>
+        <div class="readout-box" id="r-box"></div>
+      </div>
+    `;
+    const ctx = setupCanvas(document.getElementById('c-box'), 480, 260);
+    const sCw = document.getElementById('s-cw'), rBox = document.getElementById('r-box'), btn = document.getElementById('cw-play');
+    let playing = true, t = 0;
+    function loop() {
+      const x0 = Number(sCw.value);
+      document.getElementById('v-cw').textContent = x0.toFixed(1);
+      if (playing) t += 0.04;
+      const xc = x0 * Math.cos(t), pc = -x0 * Math.sin(t);
+      ctx.clearRect(0, 0, 480, 260);
+      drawAxes(ctx, 480, 260, 240, 215, '位置 x', '|ψ(x,t)|²');
+      // Potential well
+      ctx.strokeStyle = 'rgba(255,207,129,0.4)'; ctx.lineWidth = 1.5; ctx.beginPath();
+      for (let i = 0; i <= 180; i++) {
+        const x = -4.5 + i/180*9;
+        const px = 240 + x*46, py = 215 - 0.5*x*x*18;
+        if (i===0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      // Displaced Gaussian
+      ctx.fillStyle = 'rgba(121,231,207,0.32)'; ctx.strokeStyle = '#79e7cf'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(33, 215);
+      for (let i = 0; i <= 200; i++) {
+        const x = -4.5 + i/200*9;
+        const g = Math.exp(-(x - xc)*(x - xc));
+        ctx.lineTo(240 + x*46, 215 - g*140);
+      }
+      ctx.lineTo(447, 215); ctx.closePath(); ctx.fill(); ctx.stroke();
+      rBox.innerHTML = `
+        <div class="readout-metric"><span>波包中心 ⟨x(t)⟩</span><strong>${xc.toFixed(2)}</strong></div>
+        <div class="readout-metric"><span>平均動量 ⟨p(t)⟩</span><strong>${pc.toFixed(2)}</strong></div>
+        <div class="readout-metric"><span>波包寬度 Δx</span><strong>0.707（恆定不擴散！）</strong></div>
+        <div class="readout-metric"><span>不確定度 Δx Δp</span><strong style="color:var(--ok)">0.500 ℏ（最小極限）</strong></div>
+      `;
+      simAnimId = requestAnimationFrame(loop);
+    }
+    btn.addEventListener('click', () => { playing = !playing; btn.textContent = playing ? '暫停振盪' : '繼續振盪'; btn.classList.toggle('active', playing); });
+    simAnimId = requestAnimationFrame(loop);
+    return;
+  }
+
+  /* 20: Coherent States in Phase Space */
+  if (type === 'coherent-phasespace') {
+    let mode = 'sho', t = 0;
+    root.innerHTML = `
+      <div class="sim-controls" style="justify-content:space-between">
+        <div class="ctrl-group"><label>位移振幅 |α| <span id="v-cp">2.0</span></label><input type="range" id="s-cp" min="0.5" max="3.0" step="0.1" value="2.0"></div>
+        <div class="sim-btn-row">
+          <button type="button" class="sim-btn active" id="cp-sho">諧振子演化（剛性公轉）</button>
+          <button type="button" class="sim-btn" id="cp-free">自由粒子演化（剪切拉長）</button>
+        </div>
+      </div>
+      <div class="sim-stage">
+        <div class="canvas-box" id="c-box"></div>
+        <div class="readout-box" id="r-box"></div>
+      </div>
+    `;
+    const ctx = setupCanvas(document.getElementById('c-box'), 480, 270);
+    const sCp = document.getElementById('s-cp'), rBox = document.getElementById('r-box');
+    const fact = k => { let r=1; for(let i=2;i<=k;i++) r*=i; return r; };
+    function loop() {
+      const alpha = Number(sCp.value);
+      document.getElementById('v-cp').textContent = alpha.toFixed(1);
+      t = (t + 0.03) % (Math.PI * 2);
+      ctx.clearRect(0, 0, 480, 270);
+      const ox = 150, oy = 135, sc = 34;
+      drawAxes(ctx, 300, 270, ox, oy, 'X', 'P');
+      if (mode === 'sho') {
+        const cx = ox + alpha*sc*Math.cos(t), cy = oy - alpha*sc*Math.sin(t);
+        ctx.strokeStyle = 'rgba(132,219,197,0.45)'; ctx.setLineDash([4,4]);
+        ctx.beginPath(); ctx.arc(ox, oy, alpha*sc, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(121,231,207,0.28)'; ctx.strokeStyle = '#79e7cf'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      } else {
+        const shear = (t / (Math.PI*2)) * 2.2;
+        const cx = ox - 45 + shear * 45, cy = oy - 28;
+        ctx.fillStyle = 'rgba(255,207,129,0.28)'; ctx.strokeStyle = '#ffcf81'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const ang = i / 60 * Math.PI * 2;
+          const dx = 22 * Math.cos(ang), dy = 22 * Math.sin(ang);
+          const sx = dx + shear * dy;
+          if (i===0) ctx.moveTo(cx + sx, cy - dy); else ctx.lineTo(cx + sx, cy - dy);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+      // Poisson distribution bars on right
+      const meanN = alpha * alpha;
+      ctx.fillStyle = '#bfe9e2'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('福克態光子數帕松分佈 P(n)', 308, 28);
+      for (let n = 0; n <= 10; n++) {
+        const p = Math.exp(-meanN) * Math.pow(meanN, n) / fact(n);
+        const bh = Math.min(p * 320, 175);
+        const bx = 310 + n * 15;
+        ctx.fillStyle = '#79e7cf'; ctx.fillRect(bx, 220 - bh, 10, bh);
+        if (n % 2 === 0) { ctx.fillStyle = '#9ac7c3'; ctx.font = '10px sans-serif'; ctx.fillText(String(n), bx+2, 236); }
+      }
+      rBox.innerHTML = `
+        <div class="readout-metric"><span>平均量子數 ⟨n⟩ = |α|²</span><strong>${meanN.toFixed(2)}</strong></div>
+        <div class="readout-metric"><span>量子數標準差 Δn = |α|</span><strong>${alpha.toFixed(2)}</strong></div>
+        <div class="readout-metric"><span>目前演化模式</span><strong>${mode==='sho'?'諧振子（不確定圓不變形）':'自由粒子（保面積但斜向剪切）'}</strong></div>
+      `;
+      simAnimId = requestAnimationFrame(loop);
+    }
+    document.getElementById('cp-sho').addEventListener('click', (e) => { mode='sho'; t=0; e.target.classList.add('active'); document.getElementById('cp-free').classList.remove('active'); });
+    document.getElementById('cp-free').addEventListener('click', (e) => { mode='free'; t=0; e.target.classList.add('active'); document.getElementById('cp-sho').classList.remove('active'); });
+    simAnimId = requestAnimationFrame(loop);
+    return;
+  }
+
+  /* 21: Advanced - Wigner Function Phase Space */
+  if (type === 'wigner-phasespace') {
+    let stateType = 'fock1';
+    root.innerHTML = `
+      <div class="sim-controls">
+        <div class="sim-btn-row" id="wig-btns">
+          <button type="button" class="sim-btn" data-st="vac">基態 |0⟩（處處非負高斯）</button>
+          <button type="button" class="sim-btn active" data-st="fock1">單光子福克態 |1⟩（中心出現負值！）</button>
+          <button type="button" class="sim-btn" data-st="cat">薛丁格貓態（中央量子干涉負條紋！）</button>
+        </div>
+      </div>
+      <div class="sim-stage">
+        <div class="canvas-box" id="c-box"></div>
+        <div class="readout-box" id="r-box"></div>
+      </div>
+    `;
+    const ctx = setupCanvas(document.getElementById('c-box'), 320, 260);
+    const rBox = document.getElementById('r-box');
+    const btns = document.getElementById('wig-btns');
+    function draw() {
+      const W = 320, H = 260;
+      const img = ctx.createImageData(W, H);
+      let minV = 1, maxV = -1;
+      const grid = new Float32Array(W * H);
+      for (let py = 0; py < H; py++) {
+        const p = (H/2 - py) / 42;
+        for (let px = 0; px < W; px++) {
+          const q = (px - W/2) / 42;
+          const r2 = q*q + p*p;
+          let v = 0;
+          if (stateType === 'vac') {
+            v = Math.exp(-r2);
+          } else if (stateType === 'fock1') {
+            v = (2*r2 - 1) * Math.exp(-r2);
+          } else {
+            const d = 1.9;
+            v = 0.5*Math.exp(-((q-d)**2 + p*p)) + 0.5*Math.exp(-((q+d)**2 + p*p)) + Math.exp(-r2)*Math.cos(2*d*p*1.6);
+          }
+          grid[py*W + px] = v;
+          if (v < minV) minV = v;
+          if (v > maxV) maxV = v;
+        }
+      }
+      const scale = Math.max(Math.abs(minV), Math.abs(maxV)) || 1;
+      for (let i = 0; i < W * H; i++) {
+        const norm = grid[i] / scale;
+        let r=15, g=37, b=50;
+        if (norm >= 0) {
+          r = Math.round(15 + norm * 235);
+          g = Math.round(37 + norm * 170);
+          b = Math.round(50 + norm * 45);
+        } else {
+          const a = -norm;
+          r = Math.round(15 + a * 35);
+          g = Math.round(37 + a * 125);
+          b = Math.round(50 + a * 205);
+        }
+        img.data[i*4] = r; img.data[i*4+1] = g; img.data[i*4+2] = b; img.data[i*4+3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.beginPath(); ctx.moveTo(0, H/2); ctx.lineTo(W, H/2); ctx.moveTo(W/2, 0); ctx.lineTo(W/2, H); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.fillText('q', W-16, H/2-6); ctx.fillText('p', W/2+6, 16);
+
+      const info = {
+        vac: { label:'基態 |0⟩（高斯態）', neg:'無負值（W ≥ 0）', note:'像古典機率分佈一樣處處為暖橘正值，符合赫德森定理。' },
+        fock1: { label:'福克態 |1⟩', neg:'中心強烈負值（深藍區！）', note:'原點處 W(0,0) = −1/(πℏ) < 0！古典統計力學絕不可能出現負機率密度。' },
+        cat: { label:'薛丁格貓態 (|α⟩ + |−α⟩)/√2', neg:'中央明暗交替藍橘干涉條紋！', note:'左右兩團暖橘是「活貓與死貓」的古典位置，中間的藍色負條紋就是兩者之間的「量子同調干涉」！' }
+      }[stateType];
+
+      rBox.innerHTML = `
+        <div class="readout-metric"><span>目前量子態</span><strong>${info.label}</strong></div>
+        <div class="readout-metric"><span>負機率區域</span><strong style="color:${stateType==='vac'?'var(--ok)':'var(--blue)'}">${info.neg}</strong></div>
+        <div style="margin:10px 0;font-size:.84rem;display:flex;gap:12px">
+          <span><span style="display:inline-block;width:12px;height:12px;background:#f0aa5f;border-radius:3px;vertical-align:middle"></span> 正值 W &gt; 0</span>
+          <span><span style="display:inline-block;width:12px;height:12px;background:#32a2ff;border-radius:3px;vertical-align:middle"></span> 負值 W &lt; 0（純量子！）</span>
+        </div>
+        <p style="margin:6px 0 0;font-size:.86rem;color:var(--muted)">${info.note}</p>
+      `;
+    }
+    btns.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      stateType = b.dataset.st;
+      btns.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+      draw();
+    }));
+    draw();
+    return;
+  }
+}
+
+/* =========================================================================
+   HERO SVG PHASE-SPACE ANIMATION & GLOBAL EVENTS
+   ========================================================================= */
+const heroParticle = document.getElementById('hero-particle');
+const heroHalo = document.getElementById('hero-halo');
+const heroCloud = document.getElementById('hero-cloud');
+const heroTrail = document.getElementById('hero-trail');
+let heroPhase = 0.8, heroLast = null;
+
+function drawHeroPhase() {
+  const x = 220 + 113 * Math.cos(heroPhase), y = 180 - 113 * Math.sin(heroPhase);
+  [heroParticle, heroHalo, heroCloud].forEach(el => {
+    el.setAttribute('cx', x.toFixed(1));
+    el.setAttribute('cy', y.toFixed(1));
+  });
+  let d = '';
+  for (let i = 0; i <= 24; i++) {
+    const t = heroPhase - i * 0.032;
+    d += (i ? 'L' : 'M') + (220 + 113 * Math.cos(t)).toFixed(1) + ' ' + (180 - 113 * Math.sin(t)).toFixed(1) + ' ';
+  }
+  heroTrail.setAttribute('d', d);
+}
+function tickHero(now) {
+  if (heroLast !== null && !homeView.hidden) {
+    heroPhase = (heroPhase + Math.min(now - heroLast, 50) * 0.0006) % (Math.PI * 2);
+    drawHeroPhase();
+  }
+  heroLast = now;
+  requestAnimationFrame(tickHero);
+}
+drawHeroPhase();
+requestAnimationFrame(tickHero);
+
+/* Event Listeners */
+searchInput.addEventListener('input', applyFilters);
+document.querySelectorAll('.chip').forEach(ch => {
+  ch.addEventListener('click', () => {
+    activeFilter = ch.dataset.filter;
+    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === ch));
+    applyFilters();
+  });
+});
+document.getElementById('brand-home').addEventListener('click', () => showHome());
+document.getElementById('hero-open-coherent').addEventListener('click', () => openLesson('coherent-states-phase-space'));
+document.getElementById('back-top-link').addEventListener('click', (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => showHome(btn.dataset.nav));
+});
+
+/* Initial Boot & Hash Deep-Link */
+renderHomeCards();
+if (location.hash.startsWith('#lesson/')) {
+  const targetId = location.hash.slice('#lesson/'.length);
+  if (LESSONS.some(l => l.id === targetId)) openLesson(targetId);
+}
+})();
+</script>
+</body>
+</html>
